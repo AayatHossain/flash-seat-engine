@@ -1,0 +1,22 @@
+event page   count=11967  p50=43.8ms  p95=278.6ms  p99=397.4ms
+hold         count=56322  p50=50.8ms  p95=181.8ms  p99=335.6ms
+queue join   count=20000  p50=6.7ms  p95=87.3ms  p99=224.6ms
+order        count=2000  p50=313.3ms  p95=916.3ms  p99=1299.7ms
+webhook      count=2000  p50=298.8ms  p95=858.5ms  p99=1278.2ms
+release      count=500  p50=202.0ms  p95=514.9ms  p99=657.7ms
+pay          count=2000  p50=323.6ms  p95=853.1ms  p99=1258.1ms
+requests     total=94789  rate=1411.7/s  unexpected errors=0.00%
+holds_won            2500
+holds_lost           53822
+checkouts_completed  2000
+buyers_without_seat  17500
+Seats SOLD in inventory:          2000 (all by a confirmed hold: 2000)
+Seats in PAID orders:             2000 (distinct: 2000)
+Tickets issued:                   2000 (distinct seats: 2000)
+Orders by status:                 PAID=2000
+  ok    every sold seat belongs to a confirmed hold
+  ok    no seat is in two paid orders
+  ok    sold seats = seats of paid orders
+  ok    no seat has two tickets
+  ok    every sold seat has a ticket
+Consistent.

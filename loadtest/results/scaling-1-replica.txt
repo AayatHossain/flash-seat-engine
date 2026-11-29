@@ -1,0 +1,31 @@
+=== 1 inventory and order replica(s)
+--- 200 buyers/s for 30s
+hold         count=6001  p50=3.4ms  p95=4.9ms  p99=7.4ms
+queue join   count=6001  p50=1.0ms  p95=1.5ms  p99=2.0ms
+requests     total=12002  rate=400.0/s  unexpected errors=0.00%
+holds_won            5839
+holds_lost           162
+--- 400 buyers/s for 30s
+queue join   count=12001  p50=0.9ms  p95=1.4ms  p99=3.2ms
+hold         count=12001  p50=3.4ms  p95=4.9ms  p99=8.9ms
+requests     total=24002  rate=799.9/s  unexpected errors=0.00%
+holds_won            11320
+holds_lost           681
+--- 600 buyers/s for 30s
+queue join   count=18001  p50=1.0ms  p95=1.9ms  p99=7.4ms
+hold         count=18001  p50=3.7ms  p95=6.5ms  p99=21.8ms
+requests     total=36002  rate=1199.8/s  unexpected errors=0.00%
+holds_won            16514
+holds_lost           1487
+--- 800 buyers/s for 30s
+queue join   count=24001  p50=1.0ms  p95=4.5ms  p99=16.0ms
+hold         count=24001  p50=11.1ms  p95=48.7ms  p99=78.0ms
+requests     total=48002  rate=1599.0/s  unexpected errors=0.00%
+holds_won            21350
+holds_lost           2651
+--- 1000 buyers/s for 30s
+queue join   count=26110  p50=2000.3ms  p95=2001.2ms  p99=10000.0ms
+hold         count=4676  p50=1878.2ms  p95=10001.3ms  p99=10001.8ms
+requests     total=30786  rate=962.0/s  unexpected errors=75.73%
+holds_won            2749
+holds_lost           46

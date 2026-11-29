@@ -1,0 +1,101 @@
+# Load test results
+
+Measured on 2026-11-29. Every number below comes from a real run of the scripts in this folder.
+
+## Setup
+
+- **Machine:** AMD Ryzen 5 5600G (6 cores, 12 threads), 16 GB RAM, Windows 11.
+- **Docker Desktop** (WSL 2 VM with 12 CPUs and 7.7 GB RAM). Everything runs in this one VM:
+  Postgres primary and replica, PgBouncer, Redis, Kafka, NGINX, the services, Prometheus, Grafana, Jaeger and k6 itself.
+- Each service replica is limited to **2 CPUs and 512 MB**, like a small Kubernetes pod.
+- JVM: Java 25, G1, heap = 50% of the container. Trace sampling 10% (`TRACING_SAMPLE_RATE=0.1`).
+- k6 2.4.0 runs inside the Compose network and calls NGINX, the public entrance.
+
+## 1. Hold path: 1 vs 3 replicas
+
+`scaling-test.sh` starts fresh containers on a clean database for each configuration and warms every
+replica up with the same volume (60 s at 150 buyers/s per replica). It then raises the arrival rate until
+the SLO breaks. One buyer = join the waiting room + hold one random seat out of 100,000 (2 requests).
+Each rate runs for 30 s against a fresh event, and the data is deleted afterwards.
+
+SLO: 99% of holds answered within 200 ms, under 1% errors.
+
+| Buyers/s | 1 replica: hold p50 / p99 | errors | 3 replicas: hold p50 / p99 | errors |
+|---:|---|---:|---|---:|
+| 200  | 3.4 ms / 7.4 ms  | 0% | – | – |
+| 400  | 3.4 ms / 8.9 ms  | 0% | 4.5 ms / 20.0 ms | 0% |
+| 600  | 3.7 ms / 21.8 ms | 0% | – | – |
+| 800  | 11.1 ms / 78.0 ms | 0% | 6.1 ms / 99.8 ms | 0% |
+| 1000 | 1.9 s / 10 s (timeouts) | **76%** | 9.4 ms / 550 ms | **0%** |
+
+The waiting-room join (Redis) stayed fast throughout: p99 under 30 ms whenever the service was healthy.
+
+**What this shows**
+
+- One replica meets the SLO up to **800 buyers/s (1,600 requests/s)**.
+- On this one machine, three replicas do **not** triple that. The SLO breaks between 800 and 1,000 buyers/s
+  in both setups, so the limit is most likely something they share: the single Postgres primary (in an
+  earlier 3-replica run at 800 buyers/s it used about 120% CPU) and the one VM that also runs k6. This was
+  not profiled further. Adding replicas only helps until a shared part is the bottleneck. Spreading the
+  work over more machines is the Kubernetes and EKS step.
+- What three replicas do change is **how the system fails**. At 1,000 buyers/s one replica collapsed:
+  requests queued up, the JVM ran out of heap, and the replica stopped answering, including after the
+  load ended. Three replicas served every request, only slower.
+
+## 2. A whole flash sale
+
+`flash-sale.js` with 2 replicas each: **20,000 buyers** (100 at a time) rush for **2,000 seats**, trying up
+to 3 random seats each, while a crowd loads the event page 200 times per second. 80% of the winners pay;
+the rest give their seat back, so it can be sold again.
+
+| Step | Requests | p50 | p95 | p99 |
+|---|---:|---:|---:|---:|
+| queue join | 20,000 | 6.7 ms | 87.3 ms | 224.6 ms |
+| hold | 56,322 | 50.8 ms | 181.8 ms | 335.6 ms |
+| event page | 11,967 | 43.8 ms | 278.6 ms | 397.4 ms |
+| order | 2,000 | 313.3 ms | 916.3 ms | 1,299.7 ms |
+| pay | 2,000 | 323.6 ms | 853.1 ms | 1,258.1 ms |
+| webhook | 2,000 | 298.8 ms | 858.5 ms | 1,278.2 ms |
+| release | 500 | 202.0 ms | 514.9 ms | 657.7 ms |
+
+94,789 requests at 1,412 per second, **0 unexpected errors**. 53,822 hold attempts lost the race (409:
+seat taken), as expected when 10 buyers want each seat.
+
+**Consistency check** (`check-consistency.sh`, comparing all three databases after the sale):
+
+```
+Seats SOLD in inventory:          2000 (all by a confirmed hold: 2000)
+Seats in PAID orders:             2000 (distinct: 2000)
+Tickets issued:                   2000 (distinct seats: 2000)
+  ok    every sold seat belongs to a confirmed hold
+  ok    no seat is in two paid orders
+  ok    sold seats = seats of paid orders
+  ok    no seat has two tickets
+  ok    every sold seat has a ticket
+Consistent.
+```
+
+Exactly 2,000 seats sold, no seat sold twice, and every sale got its ticket.
+
+## Problems the load tests found
+
+| Problem | Effect | Status |
+|---|---|---|
+| In a 512 MB container the JVM picks the single-threaded **Serial** garbage collector | Stop-the-world pauses took about 4% of the time and showed up as p99 spikes | Fixed: G1 is set in the Dockerfile |
+| Heap allowed to take 75% of the container | JVM internals (about 125 MB) left no headroom; a replica ran out of memory | Fixed: heap is 50% |
+| No limit on requests in flight (virtual threads accept everything) | Above capacity, requests queue until the heap is full, and the replica never recovers | **Open: next step is load shedding** |
+| Holds left by earlier runs expired during later runs | The sweeper competed with the test and results got worse run after run | Fixed: every run cleans up after itself |
+| Checkout steps (order, pay, webhook) are slow under load: p50 about 300 ms | Not yet explained. One earlier trace showed 56 ms of a 76 ms order → inventory call spent outside inventory (the NGINX hop) | Open: to investigate |
+
+## Reproduce
+
+```sh
+docker compose --profile apps up -d --build
+export TRACING_SAMPLE_RATE=0.1        # set before starting the apps
+sh loadtest/scaling-test.sh "1 3" "200 400 600 800 1000" 30
+
+EVENT=$(sh loadtest/seed-event.sh 2000)
+sh loadtest/run.sh flash-sale.js EVENT_ID=$EVENT SEATS=2000 BUYERS=20000 VUS=100
+sh loadtest/check-consistency.sh $EVENT
+sh loadtest/clean.sh
+```

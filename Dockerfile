@@ -36,8 +36,11 @@ COPY --from=layers /layers/extracted/application/ ./
 USER app
 
 ENV PORT=${PORT}
-# Size the heap from the container's memory limit instead of the host's.
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -Djava.awt.headless=true"
+# Size the heap from the container's memory limit instead of the host's. Half goes to the heap: the JVM's own
+# memory (classes, JIT code, buffers) needs about 125 MB, and a fuller split got a 512 MB container killed.
+# G1 is chosen explicitly: in a small container the JVM would pick the single-threaded Serial collector,
+# whose stop-the-world pauses showed up as p99 latency spikes in the load tests.
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=50 -XX:+UseG1GC -Djava.awt.headless=true"
 EXPOSE ${PORT}
 HEALTHCHECK --interval=10s --timeout=3s --start-period=40s --retries=5 \
     CMD wget -qO- "http://localhost:${PORT}/actuator/health/readiness" > /dev/null || exit 1

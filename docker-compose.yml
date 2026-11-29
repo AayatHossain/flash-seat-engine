@@ -105,6 +105,8 @@ services:
 
   # ---- The application itself. Start it with:  docker compose --profile apps up -d --build ----
   # Each service runs as 2 replicas behind NGINX. Only NGINX is reachable from the host (port 8080).
+  # Every replica is sized like a small Kubernetes pod (2 CPUs, 512 MB), so adding replicas adds capacity.
+  # Scale with:  docker compose --profile apps up -d --scale inventory=3 --scale order=3
 
   inventory:
     profiles: [apps]
@@ -121,10 +123,11 @@ services:
       SPRING_FLYWAY_PASSWORD: inventory
       REDIS_HOST: redis
       OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      TRACING_SAMPLE_RATE: ${TRACING_SAMPLE_RATE:-1.0}
     deploy:
       replicas: 2
       resources:
-        limits: { memory: 512M }
+        limits: { cpus: "2", memory: 512M }
     depends_on:
       pgbouncer: { condition: service_started }
       redis: { condition: service_healthy }
@@ -145,10 +148,11 @@ services:
       # Through NGINX's internal entrance, so calls to inventory are load balanced too.
       INVENTORY_URL: http://nginx:8090
       OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      TRACING_SAMPLE_RATE: ${TRACING_SAMPLE_RATE:-1.0}
     deploy:
       replicas: 2
       resources:
-        limits: { memory: 512M }
+        limits: { cpus: "2", memory: 512M }
     depends_on:
       pgbouncer: { condition: service_started }
       kafka: { condition: service_healthy }
@@ -168,10 +172,11 @@ services:
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       MAIL_HOST: mailpit
       OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      TRACING_SAMPLE_RATE: ${TRACING_SAMPLE_RATE:-1.0}
     deploy:
       replicas: 2
       resources:
-        limits: { memory: 512M }
+        limits: { cpus: "2", memory: 512M }
     depends_on:
       pgbouncer: { condition: service_started }
       kafka: { condition: service_healthy }
