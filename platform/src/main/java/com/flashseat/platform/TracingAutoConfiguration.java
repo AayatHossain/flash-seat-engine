@@ -1,8 +1,9 @@
-package com.flashseat.worker.config;
+package com.flashseat.platform;
 
 import io.micrometer.observation.ObservationPredicate;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.http.server.observation.ServerRequestObservationContext;
 
 /**
@@ -10,8 +11,9 @@ import org.springframework.http.server.observation.ServerRequestObservationConte
  * and background jobs (sweeper, outbox publisher) run many times a second; tracing them would bury
  * the checkout traces.
  */
-@Configuration
-public class TracingFilter {
+@AutoConfiguration
+@ConditionalOnClass(ObservationPredicate.class)
+public class TracingAutoConfiguration {
 
     @Bean
     ObservationPredicate skipActuatorAndBackgroundNoise() {

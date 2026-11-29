@@ -77,13 +77,40 @@ Consistent.
 
 Exactly 2,000 seats sold, no seat sold twice, and every sale got its ticket.
 
+## 3. Overload with load shedding
+
+Each replica now works on at most 100 requests at once and answers the rest at once with
+`503 Service Unavailable`, `Retry-After: 1` and `"code": "overloaded"`. Waiting for a database connection is
+capped at 2 s (was 30 s). `overload-test.sh` then pushed **one** replica far past its capacity, without
+stopping when the SLO broke, and finished with a normal load to see whether it recovered.
+
+| Buyers/s | Held seats per second | Turned away (503) | Unexpected errors | Hold p99 |
+|---:|---:|---:|---:|---:|
+| 800  | 697 | 630    | 0% | 201 ms |
+| 1000 | 857 | 292    | 0% | 129 ms |
+| 1200 | 842 | 6,919  | 0% | 279 ms |
+| 1600 | 861 | 18,206 | 0% | 208 ms |
+| 2400 | 629 | 51,128 | 0% | 577 ms |
+| 200 (right after) | – | 0 | 0% | 19 ms |
+
+Held seats per second = successful holds ÷ 30 s. Before load shedding, the same replica collapsed at 1,000
+buyers/s with 76% errors and never recovered.
+
+- The replica keeps doing useful work at about **850 holds per second** and turns the excess away in
+  milliseconds, instead of queueing it until the heap is full.
+- **No unexpected errors at any rate**, up to 2.4× the old collapse point.
+- **It recovers immediately:** right after the overload, 200 buyers/s ran at p99 19 ms.
+- No out-of-memory errors. The heap peaked at 135 MB of 256 MB, and requests in flight never passed 100.
+- At 2,400 buyers/s the waiting-room join also slowed (p99 848 ms) and some joins were turned away. The cap
+  covers every API request on the replica, so a flood of joins competes with holds for the same 100 places.
+
 ## Problems the load tests found
 
 | Problem | Effect | Status |
 |---|---|---|
 | In a 512 MB container the JVM picks the single-threaded **Serial** garbage collector | Stop-the-world pauses took about 4% of the time and showed up as p99 spikes | Fixed: G1 is set in the Dockerfile |
 | Heap allowed to take 75% of the container | JVM internals (about 125 MB) left no headroom; a replica ran out of memory | Fixed: heap is 50% |
-| No limit on requests in flight (virtual threads accept everything) | Above capacity, requests queue until the heap is full, and the replica never recovers | **Open: next step is load shedding** |
+| No limit on requests in flight (virtual threads accept everything) | Above capacity, requests queue until the heap is full, and the replica never recovers | Fixed: load shedding (section 3) |
 | Holds left by earlier runs expired during later runs | The sweeper competed with the test and results got worse run after run | Fixed: every run cleans up after itself |
 | Checkout steps (order, pay, webhook) are slow under load: p50 about 300 ms | Not yet explained. One earlier trace showed 56 ms of a 76 ms order → inventory call spent outside inventory (the NGINX hop) | Open: to investigate |
 
@@ -93,6 +120,7 @@ Exactly 2,000 seats sold, no seat sold twice, and every sale got its ticket.
 docker compose --profile apps up -d --build
 export TRACING_SAMPLE_RATE=0.1        # set before starting the apps
 sh loadtest/scaling-test.sh "1 3" "200 400 600 800 1000" 30
+sh loadtest/overload-test.sh "800 1000 1200 1600 2400" 30
 
 EVENT=$(sh loadtest/seed-event.sh 2000)
 sh loadtest/run.sh flash-sale.js EVENT_ID=$EVENT SEATS=2000 BUYERS=20000 VUS=100

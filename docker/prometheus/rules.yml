@@ -84,3 +84,10 @@ groups:
         labels: { severity: ticket }
         annotations:
           summary: The read replica is over 5 s behind; event pages show older seat maps than usual
+      # Shedding protects the replicas, but every turned-away request is a buyer who has to retry.
+      - alert: SheddingLoad
+        expr: sum by (application) (rate(flashseat_requests_shed_total[5m])) > 1
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: "{{ $labels.application }} has been turning requests away for 5 minutes; add replicas"

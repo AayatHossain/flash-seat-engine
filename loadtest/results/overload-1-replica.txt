@@ -1,0 +1,41 @@
+--- 800 buyers/s for 30s
+queue join   count=24001  p50=1.6ms  p95=32.9ms  p99=51.5ms
+hold         count=23514  p50=7.1ms  p95=119.9ms  p99=201.3ms
+requests     total=47515  rate=1583.5/s  unexpected errors=0.00%
+holds_won            20895
+holds_lost           2476
+requests_shed        630
+--- 1000 buyers/s for 30s
+hold         count=29804  p50=12.9ms  p95=95.0ms  p99=128.7ms
+queue join   count=30001  p50=2.4ms  p95=11.8ms  p99=25.5ms
+requests     total=59805  rate=1993.0/s  unexpected errors=0.00%
+holds_won            25707
+holds_lost           4002
+requests_shed        292
+--- 1200 buyers/s for 30s
+hold         count=30791  p50=61.0ms  p95=186.1ms  p99=279.1ms
+queue join   count=36001  p50=4.7ms  p95=23.8ms  p99=39.2ms
+requests     total=66792  rate=2225.9/s  unexpected errors=0.00%
+holds_won            25253
+holds_lost           3829
+requests_shed        6919
+--- 1600 buyers/s for 30s
+queue join   count=48001  p50=1.6ms  p95=9.9ms  p99=19.9ms
+hold         count=35692  p50=91.6ms  p95=154.9ms  p99=207.6ms
+requests     total=83693  rate=2783.8/s  unexpected errors=0.00%
+holds_won            25840
+holds_lost           3955
+requests_shed        18206
+--- 2400 buyers/s for 30s
+hold         count=37509  p50=110.8ms  p95=290.8ms  p99=576.8ms
+queue join   count=72001  p50=2.5ms  p95=554.3ms  p99=847.9ms
+requests     total=109510  rate=3608.5/s  unexpected errors=0.00%
+holds_won            18862
+holds_lost           2011
+requests_shed        51128
+--- recovery: 200 buyers/s right after the overload
+hold         count=6001  p50=12.1ms  p95=16.7ms  p99=19.0ms
+queue join   count=6001  p50=0.9ms  p95=1.4ms  p99=1.7ms
+requests     total=12002  rate=399.9/s  unexpected errors=0.00%
+holds_won            5833
+holds_lost           168

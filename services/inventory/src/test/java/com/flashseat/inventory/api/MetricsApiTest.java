@@ -52,7 +52,9 @@ class MetricsApiTest {
 
         assertThat(scrape)
                 .contains("flashseat_holds_placed_total{application=\"inventory\"}")
-                .contains("flashseat_seats_held_total{application=\"inventory\"}");
+                .contains("flashseat_seats_held_total{application=\"inventory\"}")
+                .contains("flashseat_requests_in_flight{application=\"inventory\"}")
+                .contains("flashseat_requests_shed_total{application=\"inventory\"}");
         assertThat(scrape.lines())
                 .filteredOn(line -> line.startsWith("http_server_requests_seconds_bucket{"))
                 .anyMatch(line -> line.contains("le=\"0.2\"") && line.contains("uri=\"/events/{eventId}/holds\""));

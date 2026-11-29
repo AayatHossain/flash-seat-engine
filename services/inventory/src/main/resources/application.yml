@@ -10,6 +10,8 @@ spring:
     password: ${DB_PASSWORD:inventory}
     hikari:
       pool-name: primary
+      # Under overload, give up on a busy pool after 2 s (default 30 s) instead of piling up waiting requests.
+      connection-timeout: 2000
   data:
     redis:
       host: ${REDIS_HOST:localhost}

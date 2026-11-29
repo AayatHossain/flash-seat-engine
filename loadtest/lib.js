@@ -1,6 +1,7 @@
 // Calls shared by the load-test scripts. Every request is tagged with a name, so results are reported per step.
 import http from 'k6/http';
 import crypto from 'k6/crypto';
+import { Counter } from 'k6/metrics';
 
 export const BASE_URL = __ENV.BASE_URL || 'http://nginx';
 // Same development secret as the order service, so the fake payment provider's webhooks are accepted.
@@ -8,13 +9,22 @@ const WEBHOOK_SECRET = __ENV.WEBHOOK_SECRET || 'whsec_local_development_only';
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 // A seat that is already taken (409) is a correct, expected answer in a flash sale, not an error.
-http.setResponseCallback(http.expectedStatuses(200, 201, 204, 409));
+// So is 503 from a replica at capacity: it is load shedding working, and is counted separately.
+http.setResponseCallback(http.expectedStatuses(200, 201, 204, 409, 503));
+const requestsShed = new Counter('requests_shed');
+
+function counted(res) {
+    if (res.status === 503) {
+        requestsShed.add(1);
+    }
+    return res;
+}
 
 export function joinQueue(eventId, userId) {
-    const res = http.post(`${BASE_URL}/events/${eventId}/queue`, null, {
+    const res = counted(http.post(`${BASE_URL}/events/${eventId}/queue`, null, {
         headers: { 'User-Id': userId },
         tags: { name: 'queue join' },
-    });
+    }));
     if (res.status !== 200) {
         return null;
     }
@@ -23,14 +33,14 @@ export function joinQueue(eventId, userId) {
 }
 
 export function viewEventPage(eventId) {
-    return http.get(`${BASE_URL}/events/${eventId}`, { tags: { name: 'event page' } });
+    return counted(http.get(`${BASE_URL}/events/${eventId}`, { tags: { name: 'event page' } }));
 }
 
 export function placeHold(eventId, token, seatIds) {
-    return http.post(`${BASE_URL}/events/${eventId}/holds`, JSON.stringify({ seatIds }), {
+    return counted(http.post(`${BASE_URL}/events/${eventId}/holds`, JSON.stringify({ seatIds }), {
         headers: { ...JSON_HEADERS, 'Admission-Token': token },
         tags: { name: 'hold' },
-    });
+    }));
 }
 
 export function releaseHold(eventId, token, holdId) {
@@ -109,7 +119,7 @@ export function summarize(data, resultFile) {
     const failed = data.metrics.http_req_failed ? data.metrics.http_req_failed.values.rate : 0;
     const reqs = data.metrics.http_reqs.values;
     lines.push(`requests     total=${reqs.count}  rate=${reqs.rate.toFixed(1)}/s  unexpected errors=${(failed * 100).toFixed(2)}%`);
-    for (const name of ['holds_won', 'holds_lost', 'checkouts_completed', 'buyers_without_seat']) {
+    for (const name of ['holds_won', 'holds_lost', 'requests_shed', 'checkouts_completed', 'buyers_without_seat']) {
         if (data.metrics[name]) {
             lines.push(`${name.padEnd(20)} ${data.metrics[name].values.count}`);
         }

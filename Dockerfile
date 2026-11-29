@@ -7,11 +7,13 @@ WORKDIR /src
 # Copy only the build files first: dependencies are downloaded once and cached until a pom.xml changes.
 COPY mvnw pom.xml ./
 COPY .mvn .mvn
+COPY platform/pom.xml platform/pom.xml
 COPY services/inventory/pom.xml services/inventory/pom.xml
 COPY services/order/pom.xml services/order/pom.xml
 COPY services/worker/pom.xml services/worker/pom.xml
 RUN --mount=type=cache,target=/root/.m2 sh ./mvnw -B -q dependency:go-offline
 
+COPY platform platform
 COPY services services
 RUN --mount=type=cache,target=/root/.m2 sh ./mvnw -B -q package -DskipTests
 
