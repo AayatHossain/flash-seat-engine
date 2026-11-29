@@ -22,6 +22,7 @@
         <module>services/inventory</module>
         <module>services/order</module>
         <module>services/worker</module>
+        <module>services/auditor</module>
     </modules>
 
     <properties>

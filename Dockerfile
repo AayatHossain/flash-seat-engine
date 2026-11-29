@@ -11,6 +11,7 @@ COPY platform/pom.xml platform/pom.xml
 COPY services/inventory/pom.xml services/inventory/pom.xml
 COPY services/order/pom.xml services/order/pom.xml
 COPY services/worker/pom.xml services/worker/pom.xml
+COPY services/auditor/pom.xml services/auditor/pom.xml
 RUN --mount=type=cache,target=/root/.m2 sh ./mvnw -B -q dependency:go-offline
 
 COPY platform platform

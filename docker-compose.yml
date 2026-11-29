@@ -182,6 +182,24 @@ services:
       kafka: { condition: service_healthy }
       mailpit: { condition: service_started }
 
+  # Keeps checking that inventory, orders and tickets agree (no oversell, no double charge, a ticket for
+  # every sale). Reads from the replica, so it never slows down a sale. One copy is enough.
+  auditor:
+    profiles: [apps]
+    build:
+      context: .
+      args: { SERVICE: auditor, PORT: 8084 }
+    image: flash-seat/auditor:local
+    environment:
+      AUDIT_INVENTORY_URL: jdbc:postgresql://postgres-replica:5432/inventory
+      AUDIT_ORDERS_URL: jdbc:postgresql://postgres-replica:5432/orders
+      AUDIT_TICKETS_URL: jdbc:postgresql://postgres-replica:5432/tickets
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 384M }
+    depends_on:
+      postgres-replica: { condition: service_healthy }
+
   nginx:
     profiles: [apps]
     image: nginx:1.30.8-alpine

@@ -91,3 +91,18 @@ groups:
         labels: { severity: ticket }
         annotations:
           summary: "{{ $labels.application }} has been turning requests away for 5 minutes; add replicas"
+
+  - name: consistency
+    rules:
+      # The one alert that must never fire: money and seats disagree across services.
+      - alert: ConsistencyViolation
+        expr: sum(flashseat_audit_violations) > 0
+        labels: { severity: page }
+        annotations:
+          summary: "The auditor found {{ $value }} seat(s) where inventory, orders and tickets disagree"
+      - alert: AuditorNotRunning
+        expr: (time() - max(flashseat_audit_last_success_seconds) > 300) or absent(flashseat_audit_last_success_seconds)
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: No successful consistency audit for 5 minutes
