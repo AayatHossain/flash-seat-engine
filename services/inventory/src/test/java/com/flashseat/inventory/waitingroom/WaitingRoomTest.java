@@ -7,10 +7,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.InstantSource;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -37,6 +42,9 @@ class WaitingRoomTest {
 
     @Autowired
     private JdbcClient jdbc;
+
+    @Autowired
+    private WaitingRoomProperties properties;
 
     @Test
     void buyersGetPositionsInArrivalOrderAndKeepThemWhenJoiningAgain() {
@@ -138,6 +146,26 @@ class WaitingRoomTest {
                 .isInstanceOf(WaitingRoomException.NotInQueue.class);
         assertThatThrownBy(() -> waitingRoom.join(UUID.randomUUID(), "someone"))
                 .isInstanceOf(WaitingRoomException.EventNotFound.class);
+    }
+
+    @Test
+    void withoutRedisTheQueueSaysSoQuicklyInsteadOfHanging() {
+        UUID eventId = eventOpening(Instant.now().minus(Duration.ofMinutes(5)));
+        LettuceConnectionFactory deadRedis = new LettuceConnectionFactory(
+                new RedisStandaloneConfiguration("localhost", 1),
+                LettuceClientConfiguration.builder().commandTimeout(Duration.ofMillis(500)).build());
+        deadRedis.afterPropertiesSet();
+        try {
+            WaitingRoom withoutRedis = new WaitingRoom(new StringRedisTemplate(deadRedis), jdbc, admissions,
+                    InstantSource.system(), properties);
+            long started = System.nanoTime();
+
+            assertThatThrownBy(() -> withoutRedis.join(eventId, "buyer-1"))
+                    .isInstanceOf(WaitingRoomException.Unavailable.class);
+            assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofSeconds(3));
+        } finally {
+            deadRedis.destroy();
+        }
     }
 
     private UUID eventOpening(Instant saleOpensAt) {

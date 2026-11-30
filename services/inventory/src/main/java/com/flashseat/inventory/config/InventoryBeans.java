@@ -10,8 +10,10 @@ import com.flashseat.inventory.ratelimit.RateLimitProperties;
 import com.flashseat.inventory.ratelimit.RateLimiter;
 import com.flashseat.inventory.ratelimit.RedisRateLimiter;
 import com.flashseat.inventory.ratelimit.TokenBucket;
+import io.lettuce.core.ClientOptions;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.data.redis.autoconfigure.LettuceClientOptionsBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -32,6 +34,16 @@ public class InventoryBeans {
     AdmissionTokenService admissionTokenService(AdmissionProperties properties, InstantSource clock) {
         byte[] secret = properties.secret().getBytes(StandardCharsets.UTF_8);
         return new AdmissionTokenService(secret, properties.validity(), clock);
+    }
+
+    /**
+     * While Redis is down, fail Redis calls at once instead of queueing them until Redis is back.
+     * The callers already fall back (event pages from the database, the rate limiter lets requests
+     * through), but a queued call used to hang for up to 60 s first, long after NGINX had given up.
+     */
+    @Bean
+    LettuceClientOptionsBuilderCustomizer failFastWhileRedisIsDown() {
+        return options -> options.disconnectedBehavior(ClientOptions.DisconnectedBehavior.REJECT_COMMANDS);
     }
 
     @Bean

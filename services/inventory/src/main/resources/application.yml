@@ -16,6 +16,9 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
+      # Redis answers in about a millisecond; anything slower than this is treated as Redis being down.
+      timeout: 500ms
+      connect-timeout: 500ms
 
 server:
   port: 8081

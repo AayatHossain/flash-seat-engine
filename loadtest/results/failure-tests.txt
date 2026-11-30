@@ -1,0 +1,109 @@
+=== inventory-crash
+[08:16:17] breaking: inventory-crash
+[08:16:55] restored
+hold         count=16849  p50=38.1ms  p95=99.8ms  p99=157.8ms  errors=18
+queue join   count=6000  p50=9.8ms  p95=54.6ms  p99=76.4ms  errors=4
+pay          count=600  p50=143.0ms  p95=292.1ms  p99=351.4ms  errors=1
+webhook      count=600  p50=178.6ms  p95=359.1ms  p99=432.1ms  errors=0
+order        count=600  p50=157.0ms  p95=289.2ms  p99=362.5ms  errors=0
+event page   count=6001  p50=3.1ms  p95=48.7ms  p99=78.9ms  errors=0
+release      count=159  p50=73.0ms  p95=196.4ms  p99=282.8ms  errors=0
+requests     total=30809  rate=513.5/s  unexpected errors=0.07%
+holds_won            759
+holds_lost           16072
+checkouts_completed  599
+buyers_without_seat  5241
+Auditor: consistent=true sold=599 paid=599 tickets=599 pending=0 
+Orders by status:                 HELD=1 PAID=599
+Consistent.
+=== order-crash
+[08:17:27] breaking: order-crash
+[08:18:05] restored
+pay          count=600  p50=115.5ms  p95=246.6ms  p99=322.2ms  errors=2
+order        count=600  p50=126.7ms  p95=300.3ms  p99=378.1ms  errors=0
+release      count=176  p50=69.4ms  p95=239.9ms  p99=349.7ms  errors=0
+queue join   count=6000  p50=5.4ms  p95=59.5ms  p99=111.4ms  errors=0
+event page   count=6001  p50=2.4ms  p95=50.4ms  p99=98.2ms  errors=0
+webhook      count=598  p50=152.4ms  p95=291.5ms  p99=367.5ms  errors=0
+hold         count=16884  p50=26.6ms  p95=114.8ms  p99=183.6ms  errors=0
+requests     total=30859  rate=514.3/s  unexpected errors=0.01%
+holds_won            776
+holds_lost           16108
+checkouts_completed  598
+buyers_without_seat  5224
+Auditor: consistent=true sold=598 paid=598 tickets=598 pending=0 
+Orders by status:                 HELD=2 PAID=598
+Consistent.
+=== worker-crash
+[08:18:37] breaking: worker-crash
+[08:19:14] restored
+queue join   count=6000  p50=4.6ms  p95=20.9ms  p99=43.4ms  errors=0
+hold         count=16877  p50=22.9ms  p95=60.3ms  p99=85.6ms  errors=0
+webhook      count=600  p50=161.7ms  p95=376.9ms  p99=687.2ms  errors=0
+event page   count=6001  p50=2.1ms  p95=16.4ms  p99=37.8ms  errors=0
+pay          count=600  p50=115.7ms  p95=367.5ms  p99=506.2ms  errors=0
+release      count=165  p50=42.6ms  p95=95.7ms  p99=113.6ms  errors=0
+order        count=600  p50=124.5ms  p95=410.5ms  p99=998.2ms  errors=0
+requests     total=30843  rate=514.0/s  unexpected errors=0.00%
+holds_won            765
+holds_lost           16112
+checkouts_completed  600
+buyers_without_seat  5235
+Auditor: consistent=true sold=600 paid=600 tickets=600 pending=0 
+Orders by status:                 PAID=600
+Consistent.
+=== kafka-outage
+[08:19:47] breaking: kafka-outage
+[08:20:32] restored
+queue join   count=6000  p50=5.1ms  p95=22.7ms  p99=39.8ms  errors=0
+order        count=600  p50=120.1ms  p95=259.5ms  p99=321.7ms  errors=0
+release      count=127  p50=43.5ms  p95=105.0ms  p99=123.3ms  errors=0
+event page   count=6000  p50=2.0ms  p95=18.8ms  p99=37.0ms  errors=0
+webhook      count=600  p50=153.4ms  p95=336.0ms  p99=453.2ms  errors=0
+pay          count=600  p50=110.9ms  p95=270.4ms  p99=362.4ms  errors=0
+hold         count=16914  p50=22.3ms  p95=60.6ms  p99=83.4ms  errors=0
+requests     total=30841  rate=514.0/s  unexpected errors=0.00%
+holds_won            727
+holds_lost           16187
+checkouts_completed  600
+buyers_without_seat  5273
+Auditor: consistent=true sold=600 paid=600 tickets=600 pending=0 
+Orders by status:                 PAID=600
+Consistent.
+=== replica-outage
+[08:20:57] breaking: replica-outage
+[08:21:31] restored
+hold         count=16884  p50=27.5ms  p95=66.4ms  p99=101.6ms  errors=0
+pay          count=600  p50=108.5ms  p95=203.0ms  p99=257.9ms  errors=0
+queue join   count=6000  p50=5.3ms  p95=22.2ms  p99=43.7ms  errors=0
+release      count=150  p50=42.7ms  p95=100.9ms  p99=120.4ms  errors=0
+event page   count=5921  p50=1.9ms  p95=613.3ms  p99=2044.3ms  errors=0
+order        count=600  p50=112.8ms  p95=202.7ms  p99=247.9ms  errors=0
+webhook      count=600  p50=143.3ms  p95=256.3ms  p99=340.8ms  errors=0
+requests     total=30755  rate=512.6/s  unexpected errors=0.00%
+holds_won            750
+holds_lost           16134
+checkouts_completed  600
+buyers_without_seat  5250
+Auditor: consistent=true sold=600 paid=600 tickets=600 pending=0 
+Orders by status:                 PAID=600
+Consistent.
+=== redis-outage
+[08:22:08] breaking: redis-outage
+[08:22:41] restored
+release      count=143  p50=44.1ms  p95=112.8ms  p99=146.2ms  errors=0
+event page   count=5899  p50=0.6ms  p95=23.8ms  p99=10001.1ms  errors=3199
+order        count=598  p50=113.1ms  p95=184.7ms  p99=226.5ms  errors=0
+pay          count=597  p50=113.8ms  p95=204.4ms  p99=243.1ms  errors=0
+queue join   count=6000  p50=2.1ms  p95=18.3ms  p99=37.0ms  errors=3961
+webhook      count=597  p50=156.4ms  p95=258.9ms  p99=289.0ms  errors=0
+hold         count=4991  p50=40.4ms  p95=92.1ms  p99=149.5ms  errors=36
+requests     total=18825  rate=313.7/s  unexpected errors=38.23%
+holds_won            741
+holds_lost           4214
+requests_shed        3
+checkouts_completed  597
+buyers_without_seat  5259
+Auditor: consistent=true sold=597 paid=597 tickets=597 pending=0 
+Orders by status:                 PAID=597
+Consistent.

@@ -2,6 +2,7 @@ package com.flashseat.inventory.waitingroom;
 
 import com.flashseat.inventory.admission.AdmissionTokenService;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.scripting.support.ResourceScriptSource;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
 /**
  * A virtual queue in front of checkout. Buyers get positions in the order they arrive, and are let in
@@ -51,15 +53,15 @@ public class WaitingRoom {
 
     public QueueStatus join(UUID eventId, String userId) {
         saleOpeningOf(eventId);
-        Long position = redis.execute(JOIN_SCRIPT,
+        Long position = withRedis(eventId, () -> redis.execute(JOIN_SCRIPT,
                 List.of(positionsKey(eventId), counterKey(eventId)),
-                userId, String.valueOf(properties.queueRetention().toSeconds()));
+                userId, String.valueOf(properties.queueRetention().toSeconds())));
         return statusAt(eventId, userId, position);
     }
 
     public QueueStatus status(UUID eventId, String userId) {
         saleOpeningOf(eventId);
-        Object position = redis.opsForHash().get(positionsKey(eventId), userId);
+        Object position = withRedis(eventId, () -> redis.opsForHash().get(positionsKey(eventId), userId));
         if (position == null) {
             throw new WaitingRoomException.NotInQueue(eventId);
         }
@@ -92,6 +94,15 @@ public class WaitingRoom {
                 .optional()
                 .map(OffsetDateTime::toInstant)
                 .orElseThrow(() -> new WaitingRoomException.EventNotFound(id)));
+    }
+
+    private static <T> T withRedis(UUID eventId, Supplier<T> call) {
+        try {
+            return call.get();
+        } catch (DataAccessException e) {
+            // Unlike the cache and the rate limiter, the queue cannot fall back: positions only exist in Redis.
+            throw new WaitingRoomException.Unavailable(eventId, e);
+        }
     }
 
     private static DefaultRedisScript<Long> joinScript() {

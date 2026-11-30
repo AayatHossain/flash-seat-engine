@@ -2,6 +2,7 @@
 import http from 'k6/http';
 import crypto from 'k6/crypto';
 import { Counter } from 'k6/metrics';
+import { sleep } from 'k6';
 
 export const BASE_URL = __ENV.BASE_URL || 'http://nginx';
 // Same development secret as the order service, so the fake payment provider's webhooks are accepted.
@@ -74,13 +75,29 @@ export function checkout(eventId, holdId, token, userId) {
         type: 'payment_intent.succeeded',
         data: { object: { id: payment.json().paymentIntentId } },
     });
-    const timestamp = Math.floor(Date.now() / 1000);
-    const signature = crypto.hmac('sha256', WEBHOOK_SECRET, `${timestamp}.${body}`, 'hex');
-    const webhook = http.post(`${BASE_URL}/payments/webhook`, body, {
-        headers: { ...JSON_HEADERS, 'Stripe-Signature': `t=${timestamp},v1=${signature}` },
-        tags: { name: 'webhook' },
-    });
-    return webhook.status === 200;
+    const delivered = deliverWebhook(body);
+    if (__ENV.DUPLICATE_WEBHOOKS === 'true') {
+        // Providers deliver at least once; the same event arriving twice must change nothing.
+        deliverWebhook(body);
+    }
+    return delivered;
+}
+
+/** Like a payment provider: a webhook that is not answered with 200 is sent again, a few times. */
+function deliverWebhook(body) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+        const timestamp = Math.floor(Date.now() / 1000);
+        const signature = crypto.hmac('sha256', WEBHOOK_SECRET, `${timestamp}.${body}`, 'hex');
+        const webhook = http.post(`${BASE_URL}/payments/webhook`, body, {
+            headers: { ...JSON_HEADERS, 'Stripe-Signature': `t=${timestamp},v1=${signature}` },
+            tags: { name: 'webhook' },
+        });
+        if (webhook.status === 200) {
+            return true;
+        }
+        sleep(attempt);
+    }
+    return false;
 }
 
 export function seatId(number) {
@@ -100,6 +117,7 @@ export function perStepMetrics(steps) {
     for (const step of steps) {
         thresholds[`http_req_duration{name:${step}}`] = ['p(99)>=0'];
         thresholds[`http_reqs{name:${step}}`] = ['count>=0'];
+        thresholds[`http_req_failed{name:${step}}`] = ['rate>=0'];
     }
     return thresholds;
 }
@@ -114,7 +132,9 @@ export function summarize(data, resultFile) {
         }
         const v = metric.values;
         const count = data.metrics[`http_reqs{name:${match[1]}}`].values.count;
-        lines.push(`${match[1].padEnd(12)} count=${count}  p50=${v.med.toFixed(1)}ms  p95=${v['p(95)'].toFixed(1)}ms  p99=${v['p(99)'].toFixed(1)}ms`);
+        const failures = data.metrics[`http_req_failed{name:${match[1]}}`];
+        const errors = failures ? `  errors=${failures.values.passes}` : '';
+        lines.push(`${match[1].padEnd(12)} count=${count}  p50=${v.med.toFixed(1)}ms  p95=${v['p(95)'].toFixed(1)}ms  p99=${v['p(99)'].toFixed(1)}ms${errors}`);
     }
     const failed = data.metrics.http_req_failed ? data.metrics.http_req_failed.values.rate : 0;
     const reqs = data.metrics.http_reqs.values;

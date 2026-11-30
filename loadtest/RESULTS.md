@@ -1,6 +1,6 @@
-# Load test results
+# Load and failure test results
 
-Measured on 2026-11-29. Every number below comes from a real run of the scripts in this folder.
+Measured on 2026-11-29 (load tests) and 2026-11-30 (failure tests). Every number below comes from a real run of the scripts in this folder.
 
 ## Setup
 
@@ -104,6 +104,41 @@ buyers/s with 76% errors and never recovered.
 - At 2,400 buyers/s the waiting-room join also slowed (p99 848 ms) and some joins were turned away. The cap
   covers every API request on the replica, so a flood of joins competes with holds for the same 100 places.
 
+## 4. Failure tests
+
+`failure-test.sh` runs a sale (6,000 buyers for 600 seats, 50 at a time, plus 100 event-page views per
+second). It breaks one part of the system 10 s into the sale and brings it back 25 s later. When everything
+has settled, it asks the **consistency auditor** (which compares inventory, orders and tickets) for its
+verdict, and checks again with `check-consistency.sh`. The simulated payment provider resends a webhook
+that was not answered with 200, up to 3 times, as real providers do.
+
+| Fault | Unexpected errors seen by buyers | Final state | Auditor |
+|---|---|---|---|
+| Every webhook delivered twice | 1 of 31,402 | 600 paid, 600 tickets | consistent |
+| One inventory replica killed (`kill -9`) | 23 of 30,809 (0.07%), requests in flight on that replica | 599 paid, 1 order left in HELD | consistent |
+| One order replica killed | 2 of 30,859, payments in flight | 598 paid, 2 orders left in HELD | consistent |
+| Both ticket workers killed | 0 | 600 paid; tickets arrived after the restart | consistent |
+| Kafka killed | 0 | 600 paid; events waited in the outbox, then all arrived | consistent |
+| Postgres read replica stopped | 0 | 600 paid; event pages read from the primary (p99 2.0 s) | consistent |
+| Redis stopped (before the fix below) | **38%**: event pages and queue joins timed out after 10 s | 597 paid | consistent |
+| Redis stopped (after the fix) | 0; 5,479 queue joins got an instant 503 "queue unavailable, retry in 2 s" | 382 paid (buyers in the test do not retry) | consistent |
+
+**No fault produced an oversold seat, a double charge or a missing ticket.**
+
+What the failure tests found:
+
+- **A Redis outage hung requests for 10 s.** While Redis is down, the Redis client queues every command
+  until Redis is back (or 60 s pass). So the event page's database fallback and the rate limiter's
+  fail-open only kicked in after NGINX had already timed out. **Fixed:** Redis calls now fail at once while
+  Redis is disconnected (and time out after 500 ms otherwise). Queue joins answer `503` with `Retry-After`,
+  because queue positions only exist in Redis and there is no fair fallback.
+- **Orders abandoned mid-checkout stay in HELD.** When a crash killed a buyer's payment request, the hold
+  later expired and the seat went back on sale, so nobody was charged and nothing is inconsistent. But the
+  order itself is never moved to EXPIRED. **Open:** inventory needs to publish "hold expired" events, as
+  noted in ADR 0002.
+- One hold out of 31,402 in the duplicate-webhook run got an unexpected error. It did not repeat and was not
+  investigated.
+
 ## Problems the load tests found
 
 | Problem | Effect | Status |
@@ -121,6 +156,7 @@ docker compose --profile apps up -d --build
 export TRACING_SAMPLE_RATE=0.1        # set before starting the apps
 sh loadtest/scaling-test.sh "1 3" "200 400 600 800 1000" 30
 sh loadtest/overload-test.sh "800 1000 1200 1600 2400" 30
+sh loadtest/failure-test.sh            # all scenarios, or name some: inventory-crash redis-outage
 
 EVENT=$(sh loadtest/seed-event.sh 2000)
 sh loadtest/run.sh flash-sale.js EVENT_ID=$EVENT SEATS=2000 BUYERS=20000 VUS=100

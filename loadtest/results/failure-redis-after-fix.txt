@@ -1,0 +1,19 @@
+=== redis-outage
+[08:26:58] breaking: redis-outage
+[08:27:31] restored
+queue join   count=6000  p50=33.2ms  p95=102.3ms  p99=205.7ms  errors=0
+hold         count=790  p50=163.0ms  p95=507.0ms  p99=627.5ms  errors=0
+pay          count=382  p50=188.9ms  p95=437.0ms  p99=580.3ms  errors=0
+webhook      count=382  p50=182.3ms  p95=400.0ms  p99=485.7ms  errors=0
+order        count=382  p50=211.0ms  p95=541.7ms  p99=705.5ms  errors=0
+release      count=96  p50=229.9ms  p95=596.6ms  p99=690.5ms  errors=0
+event page   count=5973  p50=4.3ms  p95=270.0ms  p99=832.7ms  errors=0
+requests     total=14005  rate=233.4/s  unexpected errors=0.00%
+holds_won            478
+holds_lost           312
+requests_shed        5479
+checkouts_completed  382
+buyers_without_seat  5522
+Auditor: consistent=true sold=382 paid=382 tickets=382 pending=0 
+Orders by status:                 PAID=382
+Consistent.

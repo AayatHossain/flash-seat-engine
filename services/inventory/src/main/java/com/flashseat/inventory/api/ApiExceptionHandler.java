@@ -31,12 +31,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(WaitingRoomException.class)
-    ProblemDetail waitingRoom(WaitingRoomException e) {
+    ResponseEntity<ProblemDetail> waitingRoom(WaitingRoomException e) {
         return switch (e) {
-            case WaitingRoomException.EventNotFound notFound ->
-                    problem(HttpStatus.NOT_FOUND, "event-not-found", "Event not found", e.getMessage());
-            case WaitingRoomException.NotInQueue notInQueue ->
-                    problem(HttpStatus.NOT_FOUND, "not-in-queue", "Not in queue", e.getMessage());
+            case WaitingRoomException.EventNotFound notFound -> ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(problem(HttpStatus.NOT_FOUND, "event-not-found", "Event not found", e.getMessage()));
+            case WaitingRoomException.NotInQueue notInQueue -> ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(problem(HttpStatus.NOT_FOUND, "not-in-queue", "Not in queue", e.getMessage()));
+            case WaitingRoomException.Unavailable unavailable -> ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .header(HttpHeaders.RETRY_AFTER, "2")
+                    .body(problem(HttpStatus.SERVICE_UNAVAILABLE, "queue-unavailable", "Queue unavailable",
+                            e.getMessage() + ". Retry after 2 second(s)."));
         };
     }
 
