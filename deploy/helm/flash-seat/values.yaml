@@ -1,0 +1,129 @@
+# Defaults are sized for a laptop (kind). A cloud deployment overrides replicas, resources and secrets.
+
+image:
+  repository: flash-seat     # images are flash-seat/<service>:<tag>
+  tag: local
+  pullPolicy: IfNotPresent
+
+# Settings every service gets.
+commonEnv:
+  # No trace collector runs in the cluster yet.
+  MANAGEMENT_TRACING_EXPORT_ENABLED: "false"
+
+services:
+  inventory:
+    port: 8081
+    replicas: 1
+    resources:
+      requests: { cpu: 250m, memory: 384Mi }
+      limits: { cpu: "2", memory: 512Mi }
+    env:
+      # Normal traffic goes through PgBouncer; migrations take a session lock, so they talk to the primary directly.
+      DB_URL: jdbc:postgresql://postgres-pooler-rw:5432/inventory
+      FLASHSEAT_READ_REPLICA_URL: jdbc:postgresql://postgres-pooler-ro:5432/inventory
+      SPRING_FLYWAY_URL: jdbc:postgresql://postgres-rw:5432/inventory
+      REDIS_HOST: redis
+    secretEnv:
+      DB_USER: { secret: db-inventory, key: username }
+      DB_PASSWORD: { secret: db-inventory, key: password }
+      FLASHSEAT_READ_REPLICA_USERNAME: { secret: db-inventory, key: username }
+      FLASHSEAT_READ_REPLICA_PASSWORD: { secret: db-inventory, key: password }
+      SPRING_FLYWAY_USER: { secret: db-inventory, key: username }
+      SPRING_FLYWAY_PASSWORD: { secret: db-inventory, key: password }
+      ADMISSION_SECRET: { secret: app-secrets, key: admission-secret }
+
+  order:
+    port: 8082
+    replicas: 1
+    resources:
+      requests: { cpu: 250m, memory: 384Mi }
+      limits: { cpu: "2", memory: 512Mi }
+    env:
+      DB_URL: jdbc:postgresql://postgres-pooler-rw:5432/orders
+      SPRING_FLYWAY_URL: jdbc:postgresql://postgres-rw:5432/orders
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      # The Kubernetes Service load balances calls to inventory; no NGINX needed inside the cluster.
+      INVENTORY_URL: http://inventory:8081
+    secretEnv:
+      DB_USER: { secret: db-orders, key: username }
+      DB_PASSWORD: { secret: db-orders, key: password }
+      SPRING_FLYWAY_USER: { secret: db-orders, key: username }
+      SPRING_FLYWAY_PASSWORD: { secret: db-orders, key: password }
+      PAYMENT_WEBHOOK_SECRET: { secret: app-secrets, key: payment-webhook-secret }
+
+  worker:
+    port: 8083
+    replicas: 1
+    resources:
+      requests: { cpu: 250m, memory: 384Mi }
+      limits: { cpu: "2", memory: 512Mi }
+    env:
+      DB_URL: jdbc:postgresql://postgres-pooler-rw:5432/tickets
+      SPRING_FLYWAY_URL: jdbc:postgresql://postgres-rw:5432/tickets
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MAIL_HOST: mailpit
+    secretEnv:
+      DB_USER: { secret: db-tickets, key: username }
+      DB_PASSWORD: { secret: db-tickets, key: password }
+      SPRING_FLYWAY_USER: { secret: db-tickets, key: username }
+      SPRING_FLYWAY_PASSWORD: { secret: db-tickets, key: password }
+      TICKET_SECRET: { secret: app-secrets, key: ticket-secret }
+
+  auditor:
+    port: 8084
+    # The auditor must run as exactly one copy.
+    replicas: 1
+    resources:
+      requests: { cpu: 100m, memory: 256Mi }
+      limits: { cpu: "1", memory: 384Mi }
+    env:
+      # Reads the replica, so auditing never slows down a sale.
+      AUDIT_INVENTORY_URL: jdbc:postgresql://postgres-ro:5432/inventory
+      AUDIT_ORDERS_URL: jdbc:postgresql://postgres-ro:5432/orders
+      AUDIT_TICKETS_URL: jdbc:postgresql://postgres-ro:5432/tickets
+    secretEnv:
+      AUDIT_DB_USER: { secret: db-auditor, key: username }
+      AUDIT_DB_PASSWORD: { secret: db-auditor, key: password }
+
+# Development secrets only. A real deployment passes these from a secret store and never commits them.
+secrets:
+  databaseUsers:
+    inventory: inventory
+    orders: orders
+    tickets: tickets
+    auditor: auditor
+  admissionSecret: local-development-only-secret-0123456789
+  paymentWebhookSecret: whsec_local_development_only
+  ticketSecret: local-development-only-ticket-secret-0123
+
+postgres:
+  enabled: true
+  # A primary and one streaming replica, failover handled by the CloudNativePG operator.
+  instances: 2
+  storage: 1Gi
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 512Mi }
+  pooler:
+    instances: 1
+
+kafka:
+  enabled: true
+  image: apache/kafka:4.3.2
+  heap: 384m
+  resources:
+    requests: { cpu: 200m, memory: 512Mi }
+    limits: { memory: 768Mi }
+
+redis:
+  enabled: true
+  image: redis:8.12.0-alpine
+
+mailpit:
+  enabled: true
+  image: axllent/mailpit:v1.34.0
+
+gateway:
+  enabled: true
+  # kind publishes this NodePort on the host (deploy/kind/cluster.yaml).
+  nodePort: 30080

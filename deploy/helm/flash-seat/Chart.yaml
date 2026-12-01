@@ -1,0 +1,6 @@
+apiVersion: v2
+name: flash-seat
+description: Flash Seat Engine on Kubernetes - the four services plus the Postgres, Kafka and Redis they need
+type: application
+version: 0.1.0
+appVersion: "0.0.1-SNAPSHOT"

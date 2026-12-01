@@ -1,0 +1,60 @@
+{{- if .Values.postgres.enabled }}
+# A Postgres primary plus streaming replica(s), run by the CloudNativePG operator. It creates the services
+# postgres-rw (primary), postgres-ro (replicas) and handles failover if the primary dies.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgres
+spec:
+  instances: {{ .Values.postgres.instances }}
+  storage:
+    size: {{ .Values.postgres.storage }}
+  resources:
+    {{- toYaml .Values.postgres.resources | nindent 4 }}
+  # One login role per service, plus a read-only one for the auditor. Passwords come from the db-* secrets.
+  managed:
+    roles:
+      {{- range $user, $password := .Values.secrets.databaseUsers }}
+      - name: {{ $user }}
+        login: true
+        passwordSecret:
+          name: db-{{ $user }}
+        {{- if eq $user "auditor" }}
+        inRoles: [pg_read_all_data]
+        {{- end }}
+      {{- end }}
+---
+{{- range $database, $owner := dict "inventory" "inventory" "orders" "orders" "tickets" "tickets" }}
+# Each service owns its own database, as in Docker Compose.
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: {{ $database }}
+spec:
+  name: {{ $database }}
+  owner: {{ $owner }}
+  cluster:
+    name: postgres
+---
+{{- end }}
+{{- range $type := list "rw" "ro" }}
+# PgBouncer in front of the {{ if eq $type "rw" }}primary{{ else }}replicas{{ end }}, in transaction mode like in Docker Compose.
+apiVersion: postgresql.cnpg.io/v1
+kind: Pooler
+metadata:
+  name: postgres-pooler-{{ $type }}
+spec:
+  cluster:
+    name: postgres
+  instances: {{ $.Values.postgres.pooler.instances }}
+  type: {{ $type }}
+  pgbouncer:
+    poolMode: transaction
+    parameters:
+      default_pool_size: "10"
+      max_client_conn: "1000"
+      # Lets the JDBC driver keep its prepared statements in transaction mode.
+      max_prepared_statements: "200"
+---
+{{- end }}
+{{- end }}
