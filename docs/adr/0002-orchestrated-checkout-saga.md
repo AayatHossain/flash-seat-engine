@@ -23,5 +23,5 @@ Paying for an order touches three systems that cannot share a transaction: the o
 ## Consequences
 
 - No double charges, no double refunds, and no paid order without seats. This is covered by tests for duplicate, parallel and late webhooks, and for an inventory or provider outage in the middle of the saga.
-- Completing checkout depends on the provider retrying webhooks. A periodic reconciliation job that asks the provider about payments stuck in `PAYMENT_PENDING` would remove that dependency; it is noted as future work.
+- Completing checkout no longer depends only on the provider retrying webhooks. The autoscaling test (loadtest/RESULTS.md, section 5) left two paid orders in `PAYMENT_PENDING` with their seats sold, because every webhook retry landed while inventory was overloaded. `PaymentReconciler` now runs every minute: orders waiting between 2 minutes and 24 hours are checked with the provider, and a payment that went through is finished by the same saga steps as its webhook. Older ones are abandoned checkouts, not lost webhooks. The alert `WebhooksMissed` fires whenever it has to step in.
 - Orders whose hold expires without any payment still need to be moved to `EXPIRED`. That needs inventory to publish hold-expiry events, which is planned.

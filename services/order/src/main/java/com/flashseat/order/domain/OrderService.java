@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -72,6 +73,22 @@ public class OrderService {
                 .param("paymentIntentId", paymentIntentId)
                 .query(OrderService::mapOrder)
                 .optional();
+    }
+
+    /** Orders that have waited for their payment's outcome between {@code from} and {@code to} long, oldest first. */
+    public List<Order> findPaymentPending(Duration from, Duration to, int limit) {
+        return jdbc.sql(SELECT_ORDER + """
+                         WHERE status = 'PAYMENT_PENDING'
+                           AND updated_at < now() - make_interval(secs => :from)
+                           AND updated_at > now() - make_interval(secs => :to)
+                         ORDER BY updated_at
+                         LIMIT :limit
+                        """)
+                .param("from", from.toSeconds())
+                .param("to", to.toSeconds())
+                .param("limit", limit)
+                .query(OrderService::mapOrder)
+                .list();
     }
 
     /**

@@ -78,6 +78,11 @@ groups:
         labels: { severity: ticket }
         annotations:
           summary: The ticket worker parked events on order.events.DLT; they need a look
+      - alert: WebhooksMissed
+        expr: sum(increase(flashseat_payments_reconciled_total[30m])) > 0
+        labels: { severity: ticket }
+        annotations:
+          summary: Paid orders were finished by reconciliation because their payment webhooks never arrived
       - alert: ReplicaLagging
         expr: max(flashseat_replica_lag_seconds) > 5
         for: 1m

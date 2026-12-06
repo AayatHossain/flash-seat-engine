@@ -33,6 +33,17 @@ class FakePaymentGatewayTest {
     }
 
     @Test
+    void aPaymentWaitsUntilTheBuyerPays() {
+        PaymentIntent payment = gateway.createPayment(new PaymentRequest(UUID.randomUUID(), 5_000, "USD", "order-1"));
+        assertThat(gateway.paymentStatus(payment.id())).isEqualTo(PaymentStatus.WAITING);
+
+        gateway.buyerPaid(payment.id());
+
+        assertThat(gateway.paymentStatus(payment.id())).isEqualTo(PaymentStatus.SUCCEEDED);
+        assertThatThrownBy(() -> gateway.paymentStatus("pi_unknown")).isInstanceOf(PaymentGatewayException.class);
+    }
+
+    @Test
     void reusingAKeyWithDifferentParametersIsRefused() {
         gateway.createPayment(new PaymentRequest(UUID.randomUUID(), 5_000, "USD", "order-1"));
 

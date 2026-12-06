@@ -5,6 +5,10 @@ flashseat:
     cleanup:
       # Tests call the cleanup directly, so the background schedule must not run.
       enabled: false
+  payments:
+    reconciliation:
+      # Tests call the reconciler directly.
+      enabled: false
   outbox:
     batch-size: 5
     send-timeout: 5s

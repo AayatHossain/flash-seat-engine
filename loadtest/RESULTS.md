@@ -186,7 +186,7 @@ Audit afterwards: **consistent, 1,311 sold / 1,311 paid / 1,311 tickets** (both 
 
 | Problem | Effect | Status |
 |---|---|---|
-| Order waits 2 s for inventory to confirm a paid hold; under overload inventory confirms later | Seat SOLD but order left PAYMENT_PENDING until the provider's next webhook retry | Open: heals on the provider's retry (verified); a reconciliation job for stuck PAYMENT_PENDING orders is still to do (ADR 0002) |
+| Order waits 2 s for inventory to confirm a paid hold; under overload inventory confirms later | Seat SOLD but order left PAYMENT_PENDING until the provider's next webhook retry | Fixed: heals on the provider's retry (verified), and a reconciliation job now asks the provider about orders stuck over 2 minutes (ADR 0002) |
 | An empty connection pool inside a transaction throws `CannotCreateTransactionException`, which is not mapped | 500 instead of 503 "overloaded" (131 holds in section 5) | Fixed: inventory and order answer 503 with Retry-After for both exceptions |
 | In a 512 MB container the JVM picks the single-threaded **Serial** garbage collector | Stop-the-world pauses took about 4% of the time and showed up as p99 spikes | Fixed: G1 is set in the Dockerfile |
 | Heap allowed to take 75% of the container | JVM internals (about 125 MB) left no headroom; a replica ran out of memory | Fixed: heap is 50% |

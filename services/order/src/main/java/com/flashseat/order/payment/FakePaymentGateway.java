@@ -14,10 +14,12 @@ public class FakePaymentGateway implements PaymentGateway {
 
     private final Map<String, PaymentIntent> paymentsByKey = new ConcurrentHashMap<>();
     private final Map<String, String> refundsByKey = new ConcurrentHashMap<>();
+    private final Map<String, PaymentStatus> statuses = new ConcurrentHashMap<>();
 
     @Override
     public PaymentIntent createPayment(PaymentRequest request) {
         PaymentIntent payment = paymentsByKey.computeIfAbsent(request.idempotencyKey(), key -> newPayment(request));
+        statuses.putIfAbsent(payment.id(), PaymentStatus.WAITING);
 
         // Stripe refuses to reuse a key for different parameters, and so do we.
         if (payment.amountCents() != request.amountCents() || !payment.currency().equals(request.currency())) {
@@ -29,6 +31,20 @@ public class FakePaymentGateway implements PaymentGateway {
     @Override
     public String refund(String paymentIntentId, String idempotencyKey) {
         return refundsByKey.computeIfAbsent(idempotencyKey, key -> "re_fake_" + UUID.randomUUID().toString().replace("-", ""));
+    }
+
+    @Override
+    public PaymentStatus paymentStatus(String paymentIntentId) {
+        PaymentStatus status = statuses.get(paymentIntentId);
+        if (status == null) {
+            throw new PaymentGatewayException("No such payment: " + paymentIntentId, null);
+        }
+        return status;
+    }
+
+    /** What the buyer's browser does with the real provider: completes the payment. */
+    public void buyerPaid(String paymentIntentId) {
+        statuses.put(paymentIntentId, PaymentStatus.SUCCEEDED);
     }
 
     public int paymentCount() {

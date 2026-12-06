@@ -56,6 +56,18 @@ public class CheckoutSaga {
         eventLog.markProcessed(event);
     }
 
+    /**
+     * For a payment whose webhook never got through: asks the provider directly and, if the buyer did pay,
+     * finishes checkout exactly as the webhook would have. Returns whether the payment had gone through.
+     */
+    public boolean reconcile(Order order) {
+        if (gateway.paymentStatus(order.paymentIntentId()) != PaymentStatus.SUCCEEDED) {
+            return false;
+        }
+        paymentSucceeded(order);
+        return true;
+    }
+
     private void paymentSucceeded(Order order) {
         switch (order.status()) {
             case PAYMENT_PENDING -> confirmSeatsOrRefund(order);

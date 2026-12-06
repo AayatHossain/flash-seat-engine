@@ -5,6 +5,7 @@ import com.flashseat.order.payment.PaymentGateway;
 import com.flashseat.order.payment.PaymentGatewayException;
 import com.flashseat.order.payment.PaymentIntent;
 import com.flashseat.order.payment.PaymentRequest;
+import com.flashseat.order.payment.PaymentStatus;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
@@ -41,6 +42,16 @@ class CheckoutTestBeans {
         public String refund(String paymentIntentId, String idempotencyKey) {
             failIfDown();
             return delegate.refund(paymentIntentId, idempotencyKey);
+        }
+
+        @Override
+        public PaymentStatus paymentStatus(String paymentIntentId) {
+            failIfDown();
+            return delegate.paymentStatus(paymentIntentId);
+        }
+
+        void buyerPaid(String paymentIntentId) {
+            delegate.buyerPaid(paymentIntentId);
         }
 
         void setDown(boolean down) {

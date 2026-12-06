@@ -11,4 +11,7 @@ public interface PaymentGateway {
 
     /** Refunds a captured payment in full. Returns the provider's refund id. */
     String refund(String paymentIntentId, String idempotencyKey);
+
+    /** Asks the provider directly where a payment stands, for when its webhook never arrived. */
+    PaymentStatus paymentStatus(String paymentIntentId);
 }
