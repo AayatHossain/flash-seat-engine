@@ -167,7 +167,7 @@ k6 runs next to the cluster and calls the Envoy gateway. Timelines record pod co
   up after 3 attempts in 3 s. Re-sending the two webhooks, as a real provider keeps doing for days, made both
   orders PAID with tickets and the audit consistent (85 sold / 85 paid / 85 tickets). See the table below.
 - 131 holds on the surviving inventory pod got a 500 instead of a 503 when the connection pool was empty
-  (the logs of the pods scaled away are gone). See the table below.
+  (the logs of the pods scaled away are gone). Fixed afterwards, see the table below.
 
 **Worker on Kafka lag** (`deploy/kind/worker-backlog-test.sh 1500`, `results/worker-backlog-timeline.txt`):
 the worker is paused at 0 pods, as if it were down, while 1,500 buyers each try for a seat and pay.
@@ -187,7 +187,7 @@ Audit afterwards: **consistent, 1,311 sold / 1,311 paid / 1,311 tickets** (both 
 | Problem | Effect | Status |
 |---|---|---|
 | Order waits 2 s for inventory to confirm a paid hold; under overload inventory confirms later | Seat SOLD but order left PAYMENT_PENDING until the provider's next webhook retry | Open: heals on the provider's retry (verified); a reconciliation job for stuck PAYMENT_PENDING orders is still to do (ADR 0002) |
-| An empty connection pool inside a transaction throws `CannotCreateTransactionException`, which is not mapped | 500 instead of 503 "overloaded" (131 holds in section 5) | Open: map it like `CannotGetJdbcConnectionException` |
+| An empty connection pool inside a transaction throws `CannotCreateTransactionException`, which is not mapped | 500 instead of 503 "overloaded" (131 holds in section 5) | Fixed: inventory and order answer 503 with Retry-After for both exceptions |
 | In a 512 MB container the JVM picks the single-threaded **Serial** garbage collector | Stop-the-world pauses took about 4% of the time and showed up as p99 spikes | Fixed: G1 is set in the Dockerfile |
 | Heap allowed to take 75% of the container | JVM internals (about 125 MB) left no headroom; a replica ran out of memory | Fixed: heap is 50% |
 | No limit on requests in flight (virtual threads accept everything) | Above capacity, requests queue until the heap is full, and the replica never recovers | Fixed: load shedding (section 3) |

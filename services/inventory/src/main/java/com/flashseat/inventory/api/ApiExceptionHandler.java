@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
@@ -66,8 +67,9 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     // Every database connection stayed busy for the whole timeout: the replica is overloaded, not broken.
-    @ExceptionHandler(CannotGetJdbcConnectionException.class)
-    ResponseEntity<ProblemDetail> databaseBusy(CannotGetJdbcConnectionException e) {
+    // Inside a @Transactional method Spring reports the same thing as CannotCreateTransactionException.
+    @ExceptionHandler({CannotGetJdbcConnectionException.class, CannotCreateTransactionException.class})
+    ResponseEntity<ProblemDetail> databaseBusy(Exception e) {
         ProblemDetail body = problem(HttpStatus.SERVICE_UNAVAILABLE, "overloaded", "Service overloaded",
                 "No database connection was free in time. Retry after 1 second(s).");
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
