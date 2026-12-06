@@ -1,10 +1,18 @@
 #!/bin/sh
 # Creates an event with N seats whose sale opened a day ago, so every buyer is admitted at once.
 # Prints the new event's id.   Usage: loadtest/seed-event.sh <seats>
+# TARGET=kind seeds the Postgres primary of the kind cluster instead of Docker Compose.
 set -eu
 SEATS=${1:?usage: seed-event.sh <seats>}
 
-docker compose exec -T postgres psql -q -t -A -U inventory -d inventory -v seats="$SEATS" <<'SQL'
+if [ "${TARGET:-compose}" = kind ]; then
+    PRIMARY=$(kubectl get pod -l cnpg.io/instanceRole=primary -o name)
+    PSQL="kubectl exec -i $PRIMARY -c postgres -- psql -U postgres"
+else
+    PSQL="docker compose exec -T postgres psql -U inventory"
+fi
+
+$PSQL -q -t -A -d inventory -v seats="$SEATS" <<'SQL'
 WITH event AS (
     INSERT INTO events (id, name, venue, starts_at, sale_opens_at)
     VALUES (gen_random_uuid(), 'Load test', 'Load Test Arena', now() + interval '30 days', now() - interval '1 day')

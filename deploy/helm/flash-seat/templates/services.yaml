@@ -7,7 +7,10 @@ metadata:
     app: {{ $name }}
     {{- include "flash-seat.labels" $ | nindent 4 }}
 spec:
+  # An autoscaled Deployment leaves the count to its autoscaler, so a Helm upgrade does not reset it.
+  {{- if not $svc.autoscaling }}
   replicas: {{ $svc.replicas }}
+  {{- end }}
   selector:
     matchLabels:
       app: {{ $name }}

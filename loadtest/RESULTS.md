@@ -1,6 +1,6 @@
 # Load and failure test results
 
-Measured on 2026-11-29 (load tests) and 2026-11-30 (failure tests). Every number below comes from a real run of the scripts in this folder.
+Measured on 2026-11-29 (load tests), 2026-11-30 (failure tests) and 2026-12-06 (autoscaling on Kubernetes). Every number below comes from a real run of the scripts in this folder or in `deploy/kind`.
 
 ## Setup
 
@@ -139,10 +139,55 @@ What the failure tests found:
 - One hold out of 31,402 in the duplicate-webhook run got an unexpected error. It did not repeat and was not
   investigated.
 
+## 5. Autoscaling on Kubernetes
+
+The same system on a one-node kind cluster (same machine, Docker VM with 6.9 GB RAM): HPAs scale inventory
+and order on CPU (target 70% of the 250m request, 1 to 3 pods), and KEDA scales the ticket worker on the
+`ticket-worker` group's Kafka lag (50 events per pod, 1 to 2 pods: 6 partitions, 3 consumers per pod).
+k6 runs next to the cluster and calls the Envoy gateway. Timelines record pod counts every 10 s.
+
+**Sale on CPU** (`deploy/kind/autoscale-test.sh 10000 30000`, timeline in `results/autoscale-timeline.txt`):
+
+| Time after start | inventory | order | worker |
+|---|---|---|---|
+| 0 s | 1 pod | 1 | 1 |
+| 30 s (CPU 415% of request) | **3** | 1 | 1 |
+| 65 s | 3 | **3** | 1 (lag never above 1) |
+| sale over at 2 min | 3 | 3 | 1 |
+| +5 min | 3 | 2 | 1 |
+| +8.5 min (from the HPA events; the timeline stopped at +8 min) | 2 | 1 | 1 |
+| +11 min, when the next test started | still 2 | 1 | 1 |
+
+- Scale-out took about 30 s from the first busy sample. Scale-in waits for 5 calm minutes (the HPA default),
+  and short CPU blips after the sale restarted that wait, so inventory took 8.5 minutes to give back a pod.
+- One node is far too small for 30,000 buyers in 2 minutes: inventory shed 41,364 requests with 503, so
+  only 656 buyers got a hold. This run shows scaling, not capacity.
+- **The auditor found 2 seats SOLD whose orders were still PAYMENT_PENDING.** Their webhooks took 2.0–2.3 s:
+  order waits 2 s for inventory's confirm, inventory confirmed after that, and the test's fake provider gave
+  up after 3 attempts in 3 s. Re-sending the two webhooks, as a real provider keeps doing for days, made both
+  orders PAID with tickets and the audit consistent (85 sold / 85 paid / 85 tickets). See the table below.
+- 131 holds on the surviving inventory pod got a 500 instead of a 503 when the connection pool was empty
+  (the logs of the pods scaled away are gone). See the table below.
+
+**Worker on Kafka lag** (`deploy/kind/worker-backlog-test.sh 1500`, `results/worker-backlog-timeline.txt`):
+the worker is paused at 0 pods, as if it were down, while 1,500 buyers each try for a seat and pay.
+
+| Time | What happened |
+|---|---|
+| 0 s | worker paused; sale starts |
+| 39 s | sale over: 1,226 holds, 1,226 checkouts, 0 errors (hold p99 420 ms); worker released |
+| +20 s | lag 300 per pod (KEDA caps the lag at partitions × threshold) → worker **2 pods** |
+| +42 s | lag 0: the backlog is drained |
+| +5.5 min | inventory 3 → 1, order 3 → 1, worker 2 → 1 |
+
+Audit afterwards: **consistent, 1,311 sold / 1,311 paid / 1,311 tickets** (both sales together).
+
 ## Problems the load tests found
 
 | Problem | Effect | Status |
 |---|---|---|
+| Order waits 2 s for inventory to confirm a paid hold; under overload inventory confirms later | Seat SOLD but order left PAYMENT_PENDING until the provider's next webhook retry | Open: heals on the provider's retry (verified); a reconciliation job for stuck PAYMENT_PENDING orders is still to do (ADR 0002) |
+| An empty connection pool inside a transaction throws `CannotCreateTransactionException`, which is not mapped | 500 instead of 503 "overloaded" (131 holds in section 5) | Open: map it like `CannotGetJdbcConnectionException` |
 | In a 512 MB container the JVM picks the single-threaded **Serial** garbage collector | Stop-the-world pauses took about 4% of the time and showed up as p99 spikes | Fixed: G1 is set in the Dockerfile |
 | Heap allowed to take 75% of the container | JVM internals (about 125 MB) left no headroom; a replica ran out of memory | Fixed: heap is 50% |
 | No limit on requests in flight (virtual threads accept everything) | Above capacity, requests queue until the heap is full, and the replica never recovers | Fixed: load shedding (section 3) |
@@ -162,4 +207,9 @@ EVENT=$(sh loadtest/seed-event.sh 2000)
 sh loadtest/run.sh flash-sale.js EVENT_ID=$EVENT SEATS=2000 BUYERS=20000 VUS=100
 sh loadtest/check-consistency.sh $EVENT
 sh loadtest/clean.sh
+
+# Kubernetes (kind): cluster, operators, autoscalers and the system, then the two autoscaling tests
+sh deploy/kind/up.sh
+sh deploy/kind/autoscale-test.sh 10000 30000
+sh deploy/kind/worker-backlog-test.sh 1500
 ```

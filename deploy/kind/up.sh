@@ -16,6 +16,15 @@ helm upgrade --install cnpg cnpg/cloudnative-pg --version 0.29.2 \
 helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.0 \
     --namespace envoy-gateway-system --create-namespace --wait
 
+# Autoscaling: metrics-server reports pod CPU for the HPAs; KEDA scales the ticket worker on Kafka lag.
+# kind's kubelet has a self-signed certificate, hence --kubelet-insecure-tls (local cluster only).
+helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/ --force-update > /dev/null
+helm upgrade --install metrics-server metrics-server/metrics-server --version 3.14.0 \
+    --namespace kube-system --set 'args={--kubelet-insecure-tls}' --wait
+helm repo add kedacore https://kedacore.github.io/charts --force-update > /dev/null
+helm upgrade --install keda kedacore/keda --version 2.21.1 \
+    --namespace keda --create-namespace --wait
+
 # kind cannot pull our local images from a registry, so they are copied into the cluster node.
 docker compose --profile apps build $SERVICES
 for service in $SERVICES; do

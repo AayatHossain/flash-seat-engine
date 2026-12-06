@@ -13,7 +13,8 @@ commonEnv:
 services:
   inventory:
     port: 8081
-    replicas: 1
+    # Adds pods when average CPU passes this share of the pod's CPU request.
+    autoscaling: { minReplicas: 1, maxReplicas: 3, cpuUtilization: 70 }
     resources:
       requests: { cpu: 250m, memory: 384Mi }
       limits: { cpu: "2", memory: 512Mi }
@@ -34,7 +35,7 @@ services:
 
   order:
     port: 8082
-    replicas: 1
+    autoscaling: { minReplicas: 1, maxReplicas: 3, cpuUtilization: 70 }
     resources:
       requests: { cpu: 250m, memory: 384Mi }
       limits: { cpu: "2", memory: 512Mi }
@@ -53,7 +54,12 @@ services:
 
   worker:
     port: 8083
-    replicas: 1
+    # Scaled on unread ticket events, not CPU: a queue worker falling behind shows up as Kafka lag first.
+    # order.events has 6 partitions and each pod runs 3 consumers, so a third pod would sit idle.
+    autoscaling:
+      minReplicas: 1
+      maxReplicas: 2
+      kafkaLag: { topic: order.events, consumerGroup: ticket-worker, lagPerPod: 50 }
     resources:
       requests: { cpu: 250m, memory: 384Mi }
       limits: { cpu: "2", memory: 512Mi }
