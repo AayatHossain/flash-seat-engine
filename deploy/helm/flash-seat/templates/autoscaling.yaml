@@ -1,28 +1,7 @@
+{{- if $.Capabilities.APIVersions.Has "keda.sh/v1alpha1/ScaledObject" }}
 {{- range $name, $svc := .Values.services }}
 {{- with $svc.autoscaling }}
-{{- if .cpuUtilization }}
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: {{ $name }}
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: {{ $name }}
-  minReplicas: {{ .minReplicas }}
-  maxReplicas: {{ .maxReplicas }}
-  metrics:
-    - type: Resource
-      resource:
-        name: cpu
-        target:
-          type: Utilization
-          averageUtilization: {{ .cpuUtilization }}
----
-{{- end }}
-{{- if and .kafkaLag ($.Capabilities.APIVersions.Has "keda.sh/v1alpha1/ScaledObject") }}
-# KEDA creates and drives an HPA for this Deployment from the consumer group's lag.
+# KEDA creates and drives an HPA for this Deployment. With several triggers the one asking for the most pods wins.
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
@@ -32,13 +11,39 @@ spec:
     name: {{ $name }}
   minReplicaCount: {{ .minReplicas }}
   maxReplicaCount: {{ .maxReplicas }}
+  pollingInterval: 15
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        # Add pods as soon as they are needed; remove them only after 5 calm minutes,
+        # because losing capacity in the middle of a sale costs more than a few idle pods.
+        scaleUp:
+          stabilizationWindowSeconds: 0
+        scaleDown:
+          stabilizationWindowSeconds: 300
   triggers:
+    {{- if .cpuUtilization }}
+    - type: cpu
+      metricType: Utilization
+      metadata:
+        value: {{ .cpuUtilization | quote }}
+    {{- end }}
+    {{- if .preScale }}
+    # Pods wanted by inventory's sale calendar: some minutes before a sale opens, before the CPU knows.
+    - type: metrics-api
+      metadata:
+        url: "http://inventory.{{ $.Release.Namespace }}.svc.cluster.local:{{ $.Values.services.inventory.port }}/internal/scaling/pre-scale"
+        valueLocation: pods
+        targetValue: "1"
+    {{- end }}
+    {{- with .kafkaLag }}
     - type: kafka
       metadata:
         bootstrapServers: kafka.{{ $.Release.Namespace }}.svc.cluster.local:9092
-        topic: {{ .kafkaLag.topic }}
-        consumerGroup: {{ .kafkaLag.consumerGroup }}
-        lagThreshold: {{ .kafkaLag.lagPerPod | quote }}
+        topic: {{ .topic }}
+        consumerGroup: {{ .consumerGroup }}
+        lagThreshold: {{ .lagPerPod | quote }}
+    {{- end }}
 ---
 {{- end }}
 {{- end }}

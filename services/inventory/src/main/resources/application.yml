@@ -43,6 +43,11 @@ flashseat:
   waiting-room:
     admit-per-second: 100
     queue-retention: 2d
+  pre-scale:
+    # New pods take about half a minute to be ready; ask for them well before the sale opens.
+    lead-time: 10m
+    hold-for: 15m
+    pods: 3
   read-replica:
     # The url is set only where a replica exists (env FLASHSEAT_READ_REPLICA_URL); without it event pages use the primary.
     username: ${DB_USER:inventory}

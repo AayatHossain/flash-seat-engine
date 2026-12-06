@@ -13,10 +13,12 @@ commonEnv:
 services:
   inventory:
     port: 8081
-    # Adds pods when average CPU passes this share of the pod's CPU request.
-    autoscaling: { minReplicas: 1, maxReplicas: 3, cpuUtilization: 70 }
+    # Adds pods when average CPU passes this share of the pod's CPU request, and before every sale
+    # opens (preScale: from inventory's sale calendar). Autoscaling needs KEDA (deploy/kind/up.sh).
+    autoscaling: { minReplicas: 1, maxReplicas: 3, cpuUtilization: 70, preScale: true }
     resources:
-      requests: { cpu: 250m, memory: 384Mi }
+      # About what the JVM uses at rest with background work, so its small blips do not look like load.
+      requests: { cpu: 500m, memory: 384Mi }
       limits: { cpu: "2", memory: 512Mi }
     env:
       # Normal traffic goes through PgBouncer; migrations take a session lock, so they talk to the primary directly.
@@ -35,9 +37,9 @@ services:
 
   order:
     port: 8082
-    autoscaling: { minReplicas: 1, maxReplicas: 3, cpuUtilization: 70 }
+    autoscaling: { minReplicas: 1, maxReplicas: 3, cpuUtilization: 70, preScale: true }
     resources:
-      requests: { cpu: 250m, memory: 384Mi }
+      requests: { cpu: 500m, memory: 384Mi }
       limits: { cpu: "2", memory: 512Mi }
     env:
       DB_URL: jdbc:postgresql://postgres-pooler-rw:5432/orders
