@@ -31,7 +31,8 @@ for service in $SERVICES; do
     kind load docker-image "flash-seat/$service:local" --name "$CLUSTER"
 done
 
-helm upgrade --install flash-seat deploy/helm/flash-seat --wait --timeout 10m
+# --reset-values: without it Helm keeps any --set from an earlier upgrade (the experiments change settings).
+helm upgrade --install flash-seat deploy/helm/flash-seat --reset-values --wait --timeout 10m
 # The image tag stays "local", so restart the services to pick up images that were just rebuilt.
 kubectl rollout restart deployment $SERVICES
 kubectl rollout status deployment $SERVICES --timeout 5m 2>/dev/null || kubectl get pods

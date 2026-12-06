@@ -114,6 +114,10 @@ postgres:
     limits: { memory: 512Mi }
   pooler:
     instances: 1
+    # Postgres connections per database, shared by every pod of the service. Sized for the most pods the
+    # autoscaler may run (3 × 10 Hikari connections); with 10, extra pods only queued for the same 10.
+    # Three databases × 25 stays under Postgres' default limit of 100 connections.
+    poolSize: 25
 
 kafka:
   enabled: true

@@ -11,7 +11,6 @@ spec:
     name: {{ $name }}
   minReplicaCount: {{ .minReplicas }}
   maxReplicaCount: {{ .maxReplicas }}
-  pollingInterval: 15
   advanced:
     horizontalPodAutoscalerConfig:
       behavior:

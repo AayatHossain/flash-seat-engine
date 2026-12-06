@@ -51,7 +51,7 @@ spec:
   pgbouncer:
     poolMode: transaction
     parameters:
-      default_pool_size: "10"
+      default_pool_size: {{ $.Values.postgres.pooler.poolSize | quote }}
       max_client_conn: "1000"
       # Lets the JDBC driver keep its prepared statements in transaction mode.
       max_prepared_statements: "200"
