@@ -26,3 +26,5 @@ Thumbs.db
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+backend.hcl
+*_override.tf

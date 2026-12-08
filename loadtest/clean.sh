@@ -2,7 +2,7 @@
 # Deletes load-test data from all three services, so every run starts from the same small database.
 # Without it, holds left by earlier runs expire during later ones and the sweeper competes with the test.
 # Usage: loadtest/clean.sh [event-id]     (no id: every event created by seed-event.sh)
-# TARGET=kind cleans the kind cluster instead of Docker Compose.
+# TARGET=k8s (or kind) cleans the cluster kubectl points at, instead of Docker Compose.
 set -eu
 if [ $# -gt 0 ]; then
     FILTER="id = '$1'"
@@ -10,7 +10,7 @@ else
     FILTER="name = 'Load test'"
 fi
 
-if [ "${TARGET:-compose}" = kind ]; then
+if [ "${TARGET:-compose}" != compose ]; then
     PRIMARY=$(kubectl get pod -l cnpg.io/instanceRole=primary -o name)
     query() {
         kubectl exec -i "$PRIMARY" -c postgres -- psql -q -t -A -U postgres -d "$2" -c "$3"

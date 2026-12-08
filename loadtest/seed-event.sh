@@ -1,12 +1,12 @@
 #!/bin/sh
 # Creates an event with N seats. By default its sale opened a day ago, so every buyer is admitted at once.
 # Prints the new event's id.   Usage: loadtest/seed-event.sh <seats> [sale opens in N seconds]
-# TARGET=kind seeds the Postgres primary of the kind cluster instead of Docker Compose.
+# TARGET=k8s (or kind) seeds the Postgres primary of the cluster kubectl points at, instead of Docker Compose.
 set -eu
 SEATS=${1:?usage: seed-event.sh <seats> [opens in seconds]}
 OPENS_IN=${2:--86400}
 
-if [ "${TARGET:-compose}" = kind ]; then
+if [ "${TARGET:-compose}" != compose ]; then
     PRIMARY=$(kubectl get pod -l cnpg.io/instanceRole=primary -o name)
     PSQL="kubectl exec -i $PRIMARY -c postgres -- psql -U postgres"
 else

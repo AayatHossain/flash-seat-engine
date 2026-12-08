@@ -1,0 +1,23 @@
+# Overrides for the AKS cluster in infra/terraform/cluster: two to three nodes of 2 vCPUs each.
+# deploy/aks/deploy.sh sets image.repository and image.tag.
+
+# Smaller CPU requests than on kind, so that the most pods the autoscalers can ask for
+# (3 inventory, 3 order, 2 worker) still fit on three nodes beside AKS's own system pods.
+services:
+  inventory:
+    resources:
+      requests: { cpu: 400m }
+  order:
+    resources:
+      requests: { cpu: 400m }
+  worker:
+    resources:
+      requests: { cpu: 200m }
+
+# This cluster has a public address, so no development secret is used here.
+secrets:
+  generate: true
+
+# Azure creates a public load balancer in front of Envoy.
+gateway:
+  serviceType: LoadBalancer

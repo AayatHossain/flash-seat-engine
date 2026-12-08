@@ -93,8 +93,10 @@ services:
       AUDIT_DB_USER: { secret: db-auditor, key: username }
       AUDIT_DB_PASSWORD: { secret: db-auditor, key: password }
 
-# Development secrets only. A real deployment passes these from a secret store and never commits them.
+# Development secrets only. With generate: true (values-aks.yaml) every value is random instead,
+# created on the first install and kept by later upgrades.
 secrets:
+  generate: false
   databaseUsers:
     inventory: inventory
     orders: orders
@@ -137,5 +139,7 @@ mailpit:
 
 gateway:
   enabled: true
+  serviceType: NodePort
+  serviceAnnotations: {}
   # kind publishes this NodePort on the host (deploy/kind/cluster.yaml).
   nodePort: 30080
