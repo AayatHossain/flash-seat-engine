@@ -125,6 +125,7 @@ kafka:
   enabled: true
   image: apache/kafka:4.3.2
   heap: 384m
+  storage: 1Gi
   resources:
     requests: { cpu: 200m, memory: 512Mi }
     limits: { memory: 768Mi }
