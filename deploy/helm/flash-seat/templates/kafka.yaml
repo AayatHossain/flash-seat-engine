@@ -46,7 +46,9 @@ spec:
             tcpSocket: { port: client }
             periodSeconds: 5
           volumeMounts:
-            - { name: data, mountPath: /var/lib/kafka/data }
+            # The disk's root holds the file system's lost+found, which Kafka rejects in a data folder,
+            # so the disk is mounted one level up and Kafka writes to a folder inside it.
+            - { name: data, mountPath: /var/lib/kafka }
   # A disk that outlives the pod: events not yet read by the worker survive a restart or a move to
   # another node. The outbox marks an event sent once Kafka has it, so nothing would send it again.
   volumeClaimTemplates:
