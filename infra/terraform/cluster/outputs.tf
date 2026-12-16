@@ -5,3 +5,7 @@ output "connect_kubectl" {
 output "registry" {
   value = azurerm_container_registry.main.login_server
 }
+
+output "loadtest_storage_account" {
+  value = azurerm_storage_account.loadtest.name
+}
