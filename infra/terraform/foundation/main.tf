@@ -29,9 +29,10 @@ variable "location" {
 }
 
 variable "github_repository" {
-  description = "The repository whose deploy workflow may log in to Azure, as owner/name."
+  description = "The repository whose deploy workflow may log in to Azure, as GitHub names it in the token: owner@owner_id/name@repo_id."
   type        = string
-  default     = "AayatHossain/flash-seat-engine"
+  # GitHub puts the numeric ids in the token subject, so a renamed or re-created repository cannot reuse this login.
+  default = "AayatHossain@174544142/flash-seat-engine@1472229774"
 }
 
 variable "budget_email" {
