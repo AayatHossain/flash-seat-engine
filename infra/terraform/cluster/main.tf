@@ -60,6 +60,11 @@ resource "azurerm_kubernetes_cluster" "main" {
 
     # AKS reserves memory per possible pod; 40 instead of 250 leaves about 1 GiB more per node for us.
     max_pods = 40
+
+    # AKS's own default, written out so that every plan does not try to remove it.
+    upgrade_settings {
+      max_surge = "10%"
+    }
   }
 
   # Nodes come only from the pool above, scaled by the cluster autoscaler (no node auto-provisioning).
