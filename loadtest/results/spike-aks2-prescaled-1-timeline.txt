@@ -1,0 +1,53 @@
+19:23:30  nodes at start: 3
+19:23:33  prescaled: event d68f93fb-72ed-49c8-9333-ea271d3648cd seeded, sale opens in 300s
+19:23:29  inventory=1/1 (cpu 579%)  order=1/1 (cpu 54%)  worker=1/1 (lag 0)  
+19:23:42  inventory=3/1 (cpu 579%)  order=3/1 (cpu 64%)  worker=1/1 (lag 0)  
+19:23:54  inventory=3/2 (cpu 14%)  order=3/2 (cpu 3%)  worker=1/1 (lag 0)  
+19:24:07  inventory=3/3 (cpu 14%)  order=3/3 (cpu 6%)  worker=1/1 (lag 0)  
+19:24:19  inventory=3/3 (cpu 14%)  order=3/3 (cpu 3%)  worker=1/1 (lag 0)  
+19:24:31  inventory=3/3 (cpu 14%)  order=3/3 (cpu 3%)  worker=1/1 (lag 0)  
+19:24:43  inventory=3/3 (cpu 14%)  order=3/3 (cpu 6%)  worker=1/1 (lag 0)  
+19:24:57  inventory=3/3 (cpu 3%)  order=3/3 (cpu 9%)  worker=1/1 (lag 0)  
+19:25:09  inventory=3/3 (cpu 3%)  order=3/3 (cpu 2%)  worker=1/1 (lag 0)  
+19:25:22  inventory=3/3 (cpu 3%)  order=3/3 (cpu 9%)  worker=1/1 (lag 0)  
+19:25:35  inventory=3/3 (cpu 3%)  order=3/3 (cpu 2%)  worker=1/1 (lag 0)  
+19:25:48  inventory=3/3 (cpu 3%)  order=3/3 (cpu 2%)  worker=1/1 (lag 0)  
+19:26:00  starting k6 in Container Instances
+19:26:00  inventory=3/3 (cpu 4%)  order=3/3 (cpu 7%)  worker=1/1 (lag 0)  
+19:26:12  inventory=3/3 (cpu 4%)  order=3/3 (cpu 7%)  worker=1/1 (lag 0)  
+19:26:24  inventory=3/3 (cpu 4%)  order=3/3 (cpu 7%)  worker=1/1 (lag 0)  
+19:26:36  inventory=3/3 (cpu 4%)  order=3/3 (cpu 7%)  worker=1/1 (lag 0)  
+19:26:49  inventory=3/3 (cpu 4%)  order=3/3 (cpu 7%)  worker=1/1 (lag 0)  
+19:27:01  inventory=3/3 (cpu 5%)  order=3/3 (cpu 5%)  worker=1/1 (lag 0)  
+19:27:12  inventory=3/3 (cpu 5%)  order=3/3 (cpu 5%)  worker=1/1 (lag 0)  
+19:27:25  inventory=3/3 (cpu 5%)  order=3/3 (cpu 5%)  worker=1/1 (lag 0)  
+19:27:39  inventory=3/3 (cpu 5%)  order=3/3 (cpu 5%)  worker=1/1 (lag 0)  
+19:27:51  inventory=3/3 (cpu 3%)  order=3/3 (cpu 4%)  worker=1/1 (lag 0)  
+19:28:04  inventory=3/3 (cpu 3%)  order=3/3 (cpu 4%)  worker=1/1 (lag 0)  
+19:28:16  inventory=3/3 (cpu 3%)  order=3/3 (cpu 4%)  worker=1/1 (lag 0)  
+19:28:30  sale opens, spike starts (peak 400 buyers/s)
+19:28:29  inventory=3/3 (cpu 3%)  order=3/3 (cpu 4%)  worker=1/1 (lag 0)  
+19:28:41  inventory=3/3 (cpu 3%)  order=3/3 (cpu 4%)  worker=1/1 (lag 4)  
+19:28:53  inventory=3/3 (cpu 3%)  order=3/3 (cpu 9%)  worker=1/1 (lag 0)  
+19:29:05  inventory=3/3 (cpu 78%)  order=3/3 (cpu 9%)  worker=1/1 (lag 39)  
+19:29:17  inventory=3/3 (cpu 78%)  order=3/3 (cpu 9%)  worker=1/1 (lag 39)  
+19:29:29  inventory=3/3 (cpu 78%)  order=3/3 (cpu 9%)  worker=1/1 (lag 34)  
+19:29:41  inventory=3/3 (cpu 78%)  order=3/3 (cpu 9%)  worker=1/1 (lag 18)  
+19:29:52  inventory=3/3 (cpu 78%)  order=3/3 (cpu 9%)  worker=2/1 (lag 63)  
+19:30:05  inventory=3/3 (cpu 405%)  order=3/3 (cpu 159%)  worker=2/1 (lag 2500m)  
+19:30:18  inventory=3/3 (cpu 405%)  order=3/3 (cpu 159%)  worker=2/2 (lag 2500m)  
+19:30:29  inventory=3/3 (cpu 405%)  order=3/3 (cpu 159%)  worker=2/2 (lag 11500m)  
+19:30:42  inventory=3/3 (cpu 405%)  order=3/3 (cpu 159%)  worker=2/2 (lag 2500m)  
+19:30:55  inventory=3/3 (cpu 405%)  order=3/3 (cpu 159%)  worker=2/2 (lag 0)  
+19:31:07  inventory=3/3 (cpu 257%)  order=3/3 (cpu 75%)  worker=2/2 (lag 0)  
+19:31:19  inventory=3/3 (cpu 257%)  order=3/3 (cpu 75%)  worker=2/2 (lag 0)  
+19:31:34  spike over
+19:31:36  nodes at end: 3
+19:31:39  inventory-df7d7bf9b-29bkb on aks-system-23641888-vmss000000 created 2026-12-17T13:23:38Z ready 2026-12-17T13:23:49Z
+19:31:31  inventory=3/3 (cpu 260%)  order=3/3 (cpu 75%)  worker=2/2 (lag 0)  
+19:31:40  inventory-df7d7bf9b-9hhwz on aks-system-23641888-vmss000002 created 2026-12-17T13:23:38Z ready 2026-12-17T13:23:59Z
+19:31:41  inventory-df7d7bf9b-vkmdd on aks-system-23641888-vmss000001 created 2026-12-17T13:20:46Z ready 2026-12-17T13:20:56Z
+19:31:42  order-5ccc57c97-4v54r on aks-system-23641888-vmss000002 created 2026-12-17T13:23:38Z ready 2026-12-17T13:23:59Z
+19:31:43  order-5ccc57c97-pxcs4 on aks-system-23641888-vmss000001 created 2026-12-17T13:23:38Z ready 2026-12-17T13:23:48Z
+19:31:44  order-5ccc57c97-whzzq on aks-system-23641888-vmss000000 created 2026-12-17T12:37:43Z ready 2026-12-17T12:40:09Z
+19:31:46  audit: {"finishedAt":"2026-12-17T13:31:46.906354486Z","soldSeats":1731,"paidSeats":1731,"tickets":1731,"violations":[],"pendingMismatches":0,"consistent":true}

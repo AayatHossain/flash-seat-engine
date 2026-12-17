@@ -1,0 +1,165 @@
+=== inventory-crash
+[20:09:44] breaking: inventory-crash
+[20:10:00] healthy again after 16 s
+pay          count=313  p50=177.9ms  p95=1238.9ms  p99=2010.3ms  errors=0
+queue join   count=6000  p50=7.1ms  p95=63.1ms  p99=637.9ms  errors=0
+event page   count=5916  p50=5.5ms  p95=884.1ms  p99=1931.4ms  errors=0
+hold         count=618  p50=206.7ms  p95=1421.3ms  p99=1880.4ms  errors=0
+webhook      count=317  p50=160.4ms  p95=1041.6ms  p99=1411.6ms  errors=0
+release      count=88  p50=256.8ms  p95=2263.9ms  p99=2935.6ms  errors=0
+provider pay count=300  p50=21.0ms  p95=104.5ms  p99=176.9ms  errors=0
+order        count=321  p50=195.0ms  p95=1310.2ms  p99=1942.4ms  errors=0
+requests     total=13873  rate=231.2/s  unexpected errors=0.00%
+holds_won            409
+holds_lost           192
+requests_shed        6565
+checkouts_completed  292
+buyers_without_seat  5591
+
+Auditor: consistent=true sold=292 paid=292 tickets=292 pending=0 
+Orders by status:                 HELD=13 PAID=292 PAYMENT_PENDING=8
+Consistent.
+=== order-crash
+[20:12:25] breaking: order-crash
+[20:12:55] healthy again after 30 s
+hold         count=16937  p50=81.6ms  p95=657.4ms  p99=1038.7ms  errors=0
+event page   count=6001  p50=8.2ms  p95=42.6ms  p99=85.1ms  errors=0
+pay          count=412  p50=511.0ms  p95=1478.8ms  p99=1977.0ms  errors=0
+queue join   count=6000  p50=5.3ms  p95=25.5ms  p99=63.8ms  errors=0
+provider pay count=388  p50=74.6ms  p95=220.6ms  p99=298.0ms  errors=0
+release      count=134  p50=545.6ms  p95=1775.8ms  p99=2239.6ms  errors=0
+order        count=600  p50=332.9ms  p95=1110.0ms  p99=1508.7ms  errors=0
+webhook      count=380  p50=565.8ms  p95=1597.8ms  p99=2069.2ms  errors=0
+requests     total=30852  rate=420.3/s  unexpected errors=0.00%
+holds_won            734
+holds_lost           16203
+checkouts_completed  372
+buyers_without_seat  5266
+
+Auditor: consistent=true sold=373 paid=373 tickets=373 pending=0 
+Orders by status:                 HELD=23 PAID=373 PAYMENT_PENDING=16
+Consistent.
+=== worker-crash
+[20:15:12] breaking: worker-crash
+[20:15:37] healthy again after 25 s
+pay          count=598  p50=812.0ms  p95=2213.7ms  p99=2865.1ms  errors=0
+release      count=144  p50=212.5ms  p95=580.9ms  p99=634.4ms  errors=0
+webhook      count=596  p50=958.0ms  p95=2349.0ms  p99=3058.5ms  errors=0
+event page   count=6000  p50=5.3ms  p95=18.5ms  p99=39.4ms  errors=0
+hold         count=16896  p50=59.6ms  p95=190.9ms  p99=283.6ms  errors=0
+provider pay count=594  p50=254.0ms  p95=1276.0ms  p99=1896.3ms  errors=0
+queue join   count=6000  p50=4.5ms  p95=16.7ms  p99=31.4ms  errors=0
+order        count=600  p50=578.4ms  p95=1627.2ms  p99=2140.1ms  errors=0
+requests     total=31428  rate=481.2/s  unexpected errors=0.00%
+holds_won            744
+holds_lost           16152
+checkouts_completed  591
+buyers_without_seat  5256
+
+Auditor: consistent=true sold=591 paid=591 tickets=591 pending=0 
+Orders by status:                 HELD=4 PAID=591 PAYMENT_PENDING=3
+Consistent.
+=== kafka-crash
+[20:17:49] breaking: kafka-crash
+[20:18:05] healthy again after 16 s
+provider pay count=600  p50=65.1ms  p95=172.7ms  p99=221.2ms  errors=0
+release      count=160  p50=185.1ms  p95=364.9ms  p99=406.9ms  errors=0
+event page   count=6000  p50=6.3ms  p95=20.9ms  p99=47.6ms  errors=0
+queue join   count=6000  p50=4.7ms  p95=22.8ms  p99=42.9ms  errors=0
+webhook      count=600  p50=429.8ms  p95=744.3ms  p99=852.7ms  errors=0
+pay          count=600  p50=353.9ms  p95=645.7ms  p99=881.7ms  errors=0
+order        count=600  p50=328.0ms  p95=678.7ms  p99=1145.9ms  errors=0
+hold         count=16876  p50=60.8ms  p95=195.1ms  p99=329.1ms  errors=0
+requests     total=31436  rate=523.9/s  unexpected errors=0.00%
+holds_won            760
+holds_lost           16116
+checkouts_completed  600
+buyers_without_seat  5240
+
+Auditor: consistent=false sold=600 paid=600 tickets=561 pending=0 violations:      39 PAID_WITHOUT_TICKET 
+Orders by status:                 PAID=600
+  FAIL  every sold seat has a ticket (cc7bbeb9363d6ac0bd7cbbbdafb9b5ea vs bad800dac62abb4bae933c20a3eecbdf)
+1 check(s) failed.
+=== redis-crash
+[20:27:45] breaking: redis-crash
+[20:28:03] healthy again after 18 s
+hold         count=4446  p50=134.3ms  p95=391.0ms  p99=749.2ms  errors=0
+release      count=141  p50=157.3ms  p95=403.4ms  p99=895.1ms  errors=0
+webhook      count=606  p50=392.3ms  p95=1108.2ms  p99=2010.1ms  errors=0
+queue join   count=6000  p50=55.9ms  p95=179.3ms  p99=456.6ms  errors=0
+pay          count=597  p50=373.1ms  p95=887.8ms  p99=1438.6ms  errors=0
+order        count=599  p50=278.7ms  p95=636.3ms  p99=1078.9ms  errors=0
+event page   count=5949  p50=10.7ms  p95=1122.0ms  p99=2303.9ms  errors=0
+provider pay count=593  p50=52.4ms  p95=373.7ms  p99=658.1ms  errors=0
+requests     total=18931  rate=315.5/s  unexpected errors=0.00%
+holds_won            740
+holds_lost           3706
+requests_shed        4338
+checkouts_completed  593
+buyers_without_seat  5260
+
+Auditor: consistent=true sold=593 paid=593 tickets=593 pending=0 
+Orders by status:                 HELD=4 PAID=593
+Consistent.
+=== postgres-failover
+[20:30:23] breaking: postgres-failover
+[20:31:17] healthy again after 54 s
+release      count=156  p50=158.5ms  p95=485.9ms  p99=1046.8ms  errors=1
+webhook      count=618  p50=592.1ms  p95=2006.3ms  p99=2152.3ms  errors=4
+pay          count=590  p50=594.8ms  p95=1306.7ms  p99=2004.0ms  errors=2
+order        count=597  p50=426.9ms  p95=1237.3ms  p99=2027.6ms  errors=0
+provider pay count=583  p50=162.8ms  p95=646.5ms  p99=1251.7ms  errors=0
+hold         count=6843  p50=86.1ms  p95=2005.1ms  p99=2012.6ms  errors=13
+queue join   count=6000  p50=5.5ms  p95=17.9ms  p99=36.1ms  errors=0
+event page   count=5785  p50=6.8ms  p95=5017.3ms  p99=6016.6ms  errors=0
+requests     total=21172  rate=301.5/s  unexpected errors=0.09%
+holds_won            753
+holds_lost           5275
+requests_shed        4301
+checkouts_completed  561
+buyers_without_seat  5247
+
+Auditor: consistent=true sold=580 paid=580 tickets=580 pending=0 
+Orders by status:                 HELD=7 PAID=580 PAYMENT_PENDING=3
+Consistent.
+=== duplicate-webhooks
+[20:34:33] breaking: duplicate-webhooks
+[20:34:53] healthy again after 20 s
+queue join   count=6000  p50=8.4ms  p95=31.9ms  p99=55.2ms  errors=0
+provider pay count=600  p50=59.5ms  p95=199.6ms  p99=309.5ms  errors=0
+pay          count=600  p50=293.4ms  p95=576.2ms  p99=920.1ms  errors=0
+webhook      count=1200  p50=193.5ms  p95=537.6ms  p99=757.2ms  errors=0
+hold         count=16915  p50=93.9ms  p95=213.0ms  p99=313.7ms  errors=0
+release      count=150  p50=156.0ms  p95=336.0ms  p99=376.9ms  errors=0
+event page   count=6000  p50=7.9ms  p95=37.4ms  p99=73.3ms  errors=0
+order        count=600  p50=238.8ms  p95=477.2ms  p99=759.5ms  errors=0
+requests     total=32065  rate=534.4/s  unexpected errors=0.00%
+holds_won            750
+holds_lost           16165
+checkouts_completed  600
+buyers_without_seat  5250
+
+Auditor: consistent=true sold=600 paid=600 tickets=600 pending=0 
+Orders by status:                 PAID=600
+Consistent.
+
+=== kafka-crash again, after 02298e9 (Kafka's disk mounted on its data folder)
+[20:38:28] breaking: kafka-crash
+[20:38:44] healthy again after 16 s
+provider pay count=600  p50=69.5ms  p95=207.1ms  p99=373.2ms  errors=0
+order        count=600  p50=287.8ms  p95=800.7ms  p99=1259.6ms  errors=0
+pay          count=600  p50=321.8ms  p95=786.7ms  p99=1062.4ms  errors=0
+event page   count=6001  p50=8.7ms  p95=31.1ms  p99=56.6ms  errors=0
+webhook      count=600  p50=387.5ms  p95=930.4ms  p99=1136.2ms  errors=0
+release      count=159  p50=202.7ms  p95=535.1ms  p99=642.2ms  errors=0
+hold         count=16893  p50=74.7ms  p95=188.2ms  p99=348.6ms  errors=0
+queue join   count=6000  p50=9.0ms  p95=28.7ms  p99=43.2ms  errors=0
+requests     total=31453  rate=524.2/s  unexpected errors=0.00%
+holds_won            759
+holds_lost           16134
+checkouts_completed  600
+buyers_without_seat  5241
+
+Auditor: consistent=true sold=600 paid=600 tickets=600 pending=0 
+Orders by status:                 PAID=600
+Consistent.

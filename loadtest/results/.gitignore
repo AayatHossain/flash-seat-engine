@@ -1,2 +1,3 @@
 *.json
 *.k6.txt
+*.csv.gz
