@@ -41,6 +41,17 @@ configure() {
         --set-string services.inventory.env.FLASHSEAT_WAITINGROOM_ADMITPERSECOND=100000 > /dev/null
 }
 
+# The autoscaler still sees the warm-up's CPU for about a minute. Raising the pod limit before that
+# reading fades makes it add pods at once and remove them five minutes later, in the middle of the sale.
+wait_for_quiet_cpu() {
+    for name in inventory order; do
+        until [ "$(kubectl get hpa "keda-hpa-$name" \
+            -o jsonpath='{.status.currentMetrics[?(@.type=="Resource")].resource.current.averageUtilization}')" -lt 30 ]; do
+            sleep 5
+        done
+    done
+}
+
 wait_for_one_pod_each() {
     until [ "$(kubectl get deploy inventory order -o jsonpath='{.items[*].status.replicas}')" = "1 1" ]; do
         sleep 5
@@ -57,6 +68,7 @@ WARM=$(TARGET=k8s loadtest/seed-event.sh "$SEATS" | tr -d '[:space:]')
 loadtest/run-aci.sh spike.js BASE_URL="$GATEWAY" EVENT_ID="$WARM" SEATS="$SEATS" PEAK=100 HOLD_FOR=30s \
     RESULT_NAME="warmup-$RUN" > /dev/null || true
 TARGET=k8s loadtest/clean.sh
+wait_for_quiet_cpu
 
 case $ARM in
     fixed) ;;
