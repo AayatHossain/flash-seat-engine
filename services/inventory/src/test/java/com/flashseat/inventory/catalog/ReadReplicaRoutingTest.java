@@ -3,6 +3,7 @@ package com.flashseat.inventory.catalog;
 import com.flashseat.inventory.TestcontainersConfiguration;
 import com.flashseat.inventory.admission.AdmissionTokenService;
 import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -66,7 +67,10 @@ class ReadReplicaRoutingTest {
     }
 
     private double replicaConnectionsUsed() {
-        return metrics.get("hikaricp.connections.usage").tag("pool", "replica").timer().count();
+        // The pool only registers this timer once it hands out its first connection. Whether something else
+        // has used the replica before this test runs depends on timing, so no timer simply means none used.
+        Timer usage = metrics.find("hikaricp.connections.usage").tag("pool", "replica").timer();
+        return usage == null ? 0 : usage.count();
     }
 
     private UUID eventWithSeats(String... seatIds) {
