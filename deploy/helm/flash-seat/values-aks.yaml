@@ -6,8 +6,12 @@
 # CoreDNS and others, two copies each) already reserve about 2.3 of the 5.7 allocatable vCPUs.
 services:
   inventory:
+    # One pod per node. Measured on 2026-12-17: the scheduler put two inventory pods on the node that also
+    # runs the gateway, Redis and the Postgres primary (CPU 105%), while another node, full of add-on
+    # requests, idled at 19%. 120m is what still fits beside those add-ons.
+    strictSpread: true
     resources:
-      requests: { cpu: 200m }
+      requests: { cpu: 120m }
   order:
     resources:
       requests: { cpu: 200m }
