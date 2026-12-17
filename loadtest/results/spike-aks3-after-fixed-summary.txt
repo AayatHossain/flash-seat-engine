@@ -1,0 +1,10 @@
+event page   count=1299  p50=230.3ms  p95=1238.3ms  p99=1697.8ms  errors=0
+pay          count=1829  p50=217.5ms  p95=683.4ms  p99=1165.1ms  errors=0
+queue join   count=51999  p50=85.4ms  p95=388.8ms  p99=588.7ms  errors=0
+provider pay count=1117  p50=9.7ms  p95=23.5ms  p99=41.8ms  errors=0
+webhook      count=1774  p50=134.5ms  p95=562.6ms  p99=806.9ms  errors=0
+hold         count=30111  p50=246.2ms  p95=659.9ms  p99=956.8ms  errors=0
+order        count=2687  p50=245.0ms  p95=703.6ms  p99=1071.3ms  errors=0
+requests     total=90816  rate=360.8/s  unexpected errors=0.00%
+requests_shed        30483
+

@@ -1,0 +1,255 @@
+22:57:09  waits: idle
+22:57:09  cpu: inventory-54df546d7d-w5jr7=423m inventory-54df546d7d-pwfxh=389m inventory-54df546d7d-t672l=350m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=13m kafka-0=13m worker-6f5b45bcc-qnrqd=9m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m order-844d8f4b5d-sxcn4=5m csi-azurefile-node-8bct7=5m 
+22:57:09  nodes: 00=27% 01=9% 02=40% 
+22:57:18  waits: idle
+22:57:18  cpu: inventory-54df546d7d-w5jr7=423m inventory-54df546d7d-pwfxh=389m inventory-54df546d7d-t672l=350m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=13m kafka-0=13m worker-6f5b45bcc-qnrqd=9m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m order-844d8f4b5d-sxcn4=5m csi-azurefile-node-9mnpg=5m 
+22:57:18  nodes: 00=27% 01=9% 02=40% 
+22:57:27  waits: idle
+22:57:27  cpu: inventory-54df546d7d-w5jr7=423m inventory-54df546d7d-pwfxh=389m inventory-54df546d7d-t672l=350m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=13m kafka-0=13m worker-6f5b45bcc-qnrqd=9m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m order-844d8f4b5d-sxcn4=5m csi-azurefile-node-8bct7=5m 
+22:57:27  nodes: 00=27% 01=9% 02=40% 
+22:57:37  waits: idle
+22:57:37  cpu: postgres-1=21m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m inventory-54df546d7d-t672l=10m kafka-0=9m inventory-54df546d7d-w5jr7=8m inventory-54df546d7d-pwfxh=7m postgres-2=7m order-844d8f4b5d-jrlp6=6m order-844d8f4b5d-n6vxb=5m worker-6f5b45bcc-qnrqd=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m 
+22:57:37  nodes: 00=9% 01=8% 02=9% 
+22:57:46  waits: CPU=1
+22:57:46  cpu: postgres-1=21m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=9m postgres-2=7m worker-6f5b45bcc-qnrqd=5m redis-7b9c6d77cc-6prln=4m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m postgres-pooler-rw-6f4cf95d76-pqb48=4m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m csi-azurefile-node-9mnpg=3m 
+22:57:46  nodes: 00=9% 01=8% 02=9% 
+22:57:55  waits: idle
+22:57:55  cpu: postgres-1=21m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=9m postgres-2=7m worker-6f5b45bcc-qnrqd=5m redis-7b9c6d77cc-6prln=4m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m postgres-pooler-rw-6f4cf95d76-pqb48=4m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m csi-azurefile-node-9mnpg=3m 
+22:57:55  nodes: 00=16% 01=8% 02=9% 
+22:58:04  waits: idle
+22:58:04  cpu: postgres-1=21m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=9m postgres-2=7m worker-6f5b45bcc-qnrqd=5m redis-7b9c6d77cc-6prln=4m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m postgres-pooler-rw-6f4cf95d76-pqb48=4m metrics-server-7d4795ffb5-ffkvn=3m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m csi-azurefile-node-9mnpg=3m 
+22:58:04  nodes: 00=9% 01=8% 02=9% 
+22:58:13  waits: idle
+22:58:13  cpu: postgres-1=21m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=9m postgres-2=7m worker-6f5b45bcc-qnrqd=5m redis-7b9c6d77cc-6prln=4m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m postgres-pooler-rw-6f4cf95d76-pqb48=4m metrics-server-7d4795ffb5-ffkvn=3m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m csi-azurefile-node-9mnpg=3m 
+22:58:13  nodes: 00=16% 01=8% 02=9% 
+22:58:22  waits: idle
+22:58:22  cpu: postgres-1=21m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=9m postgres-2=7m worker-6f5b45bcc-qnrqd=5m redis-7b9c6d77cc-6prln=4m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m postgres-pooler-rw-6f4cf95d76-pqb48=4m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m csi-azurefile-node-9mnpg=3m 
+22:58:22  nodes: 00=16% 01=8% 02=9% 
+22:58:33  waits: idle
+22:58:33  cpu: inventory-7d98bd668c-snpv7=343m postgres-1=29m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m worker-6f5b45bcc-qnrqd=13m order-844d8f4b5d-sxcn4=11m kafka-0=9m postgres-2=9m cnpg-cloudnative-pg-57d85d6754-5n5dt=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m redis-7b9c6d77cc-6prln=4m 
+22:58:33  nodes: 00=41% 01=8% 02=10% 
+22:58:43  waits: idle
+22:58:43  cpu: inventory-7d98bd668c-snpv7=343m postgres-1=29m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m worker-6f5b45bcc-qnrqd=13m order-844d8f4b5d-sxcn4=11m kafka-0=9m postgres-2=9m cnpg-cloudnative-pg-57d85d6754-5n5dt=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m redis-7b9c6d77cc-6prln=4m 
+22:58:43  nodes: 00=41% 01=8% 02=10% 
+22:58:53  waits: idle
+22:58:53  cpu: inventory-7d98bd668c-snpv7=343m postgres-1=29m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m worker-6f5b45bcc-qnrqd=13m order-844d8f4b5d-sxcn4=11m kafka-0=9m postgres-2=9m cnpg-cloudnative-pg-57d85d6754-5n5dt=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m redis-7b9c6d77cc-6prln=4m 
+22:58:53  nodes: 00=41% 01=8% 02=10% 
+22:59:02  waits: idle
+22:59:02  cpu: inventory-7d98bd668c-snpv7=343m postgres-1=29m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m worker-6f5b45bcc-qnrqd=13m order-844d8f4b5d-sxcn4=9m kafka-0=9m postgres-2=9m cnpg-cloudnative-pg-57d85d6754-5n5dt=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m redis-7b9c6d77cc-6prln=4m 
+22:59:02  nodes: 00=39% 01=8% 02=10% 
+22:59:12  waits: idle
+22:59:12  cpu: inventory-7d98bd668c-snpv7=343m postgres-1=29m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m worker-6f5b45bcc-qnrqd=13m order-844d8f4b5d-sxcn4=9m kafka-0=9m postgres-2=9m cnpg-cloudnative-pg-57d85d6754-5n5dt=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m redis-7b9c6d77cc-6prln=4m 
+22:59:12  nodes: 00=39% 01=8% 02=10% 
+22:59:21  waits: idle
+22:59:21  cpu: inventory-7d98bd668c-snpv7=343m postgres-1=29m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m worker-6f5b45bcc-qnrqd=13m order-844d8f4b5d-sxcn4=11m kafka-0=9m postgres-2=9m cnpg-cloudnative-pg-57d85d6754-5n5dt=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m redis-7b9c6d77cc-6prln=4m 
+22:59:21  nodes: 00=41% 01=8% 02=10% 
+22:59:30  waits: idle
+22:59:30  cpu: inventory-7d98bd668c-snpv7=343m postgres-1=29m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m worker-6f5b45bcc-qnrqd=13m order-844d8f4b5d-sxcn4=9m kafka-0=9m postgres-2=9m cnpg-cloudnative-pg-57d85d6754-5n5dt=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m redis-7b9c6d77cc-6prln=4m 
+22:59:30  nodes: 00=85% 01=7% 02=16% 
+22:59:39  waits: idle
+22:59:39  cpu: inventory-7d98bd668c-snpv7=921m postgres-1=131m order-844d8f4b5d-sxcn4=124m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=110m worker-6f5b45bcc-qnrqd=90m postgres-pooler-rw-6f4cf95d76-pqb48=48m postgres-2=40m redis-7b9c6d77cc-6prln=17m mailpit-6fbdcd9db7-z7s7r=16m kafka-0=15m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m 
+22:59:39  nodes: 00=85% 01=7% 02=16% 
+22:59:49  waits: idle
+22:59:49  cpu: inventory-7d98bd668c-snpv7=921m postgres-1=131m order-844d8f4b5d-sxcn4=124m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=110m worker-6f5b45bcc-qnrqd=90m postgres-pooler-rw-6f4cf95d76-pqb48=48m postgres-2=40m redis-7b9c6d77cc-6prln=17m mailpit-6fbdcd9db7-z7s7r=16m kafka-0=15m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m 
+22:59:49  nodes: 00=85% 01=7% 02=16% 
+22:59:57  waits: idle
+22:59:57  cpu: inventory-7d98bd668c-snpv7=921m postgres-1=131m order-844d8f4b5d-sxcn4=124m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=110m worker-6f5b45bcc-qnrqd=90m postgres-pooler-rw-6f4cf95d76-pqb48=48m postgres-2=40m redis-7b9c6d77cc-6prln=17m mailpit-6fbdcd9db7-z7s7r=16m kafka-0=15m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m 
+22:59:57  nodes: 00=85% 01=7% 02=16% 
+23:00:07  waits: idle
+23:00:07  cpu: inventory-7d98bd668c-snpv7=921m postgres-1=131m order-844d8f4b5d-sxcn4=124m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=110m worker-6f5b45bcc-qnrqd=90m postgres-pooler-rw-6f4cf95d76-pqb48=48m postgres-2=40m redis-7b9c6d77cc-6prln=17m mailpit-6fbdcd9db7-z7s7r=16m kafka-0=15m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m 
+23:00:07  nodes: 00=85% 01=7% 02=16% 
+23:00:16  waits: idle
+23:00:16  cpu: inventory-7d98bd668c-snpv7=921m postgres-1=131m order-844d8f4b5d-sxcn4=124m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=110m worker-6f5b45bcc-qnrqd=90m postgres-pooler-rw-6f4cf95d76-pqb48=48m postgres-2=40m redis-7b9c6d77cc-6prln=17m mailpit-6fbdcd9db7-z7s7r=16m kafka-0=15m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m 
+23:00:16  nodes: 00=85% 01=7% 02=16% 
+23:00:25  waits: idle
+23:00:25  cpu: inventory-7d98bd668c-snpv7=921m postgres-1=131m order-844d8f4b5d-sxcn4=124m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=110m worker-6f5b45bcc-qnrqd=90m postgres-pooler-rw-6f4cf95d76-pqb48=48m postgres-2=40m redis-7b9c6d77cc-6prln=17m mailpit-6fbdcd9db7-z7s7r=16m kafka-0=15m konnectivity-agent-6f4bcc848-cdgd7=15m konnectivity-agent-6f4bcc848-dmphr=14m 
+23:00:25  nodes: 00=85% 01=7% 02=16% 
+23:00:34  waits: idle
+23:00:34  cpu: postgres-1=21m order-844d8f4b5d-sxcn4=20m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m kafka-0=10m worker-6f5b45bcc-qnrqd=9m postgres-2=7m inventory-7d98bd668c-snpv7=6m redis-7b9c6d77cc-6prln=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m 
+23:00:34  nodes: 00=12% 01=10% 02=9% 
+23:00:43  waits: idle
+23:00:43  cpu: postgres-1=21m order-844d8f4b5d-sxcn4=20m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m kafka-0=10m worker-6f5b45bcc-qnrqd=9m postgres-2=7m inventory-7d98bd668c-snpv7=6m redis-7b9c6d77cc-6prln=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m 
+23:00:43  nodes: 00=12% 01=10% 02=9% 
+23:00:53  waits: idle
+23:00:53  cpu: postgres-1=21m order-844d8f4b5d-sxcn4=20m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m kafka-0=10m worker-6f5b45bcc-qnrqd=9m postgres-2=7m inventory-7d98bd668c-snpv7=6m redis-7b9c6d77cc-6prln=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m 
+23:00:53  nodes: 00=12% 01=10% 02=9% 
+23:01:02  waits: idle
+23:01:02  cpu: postgres-1=21m order-844d8f4b5d-sxcn4=20m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m kafka-0=10m worker-6f5b45bcc-qnrqd=9m postgres-2=7m inventory-7d98bd668c-snpv7=6m redis-7b9c6d77cc-6prln=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m 
+23:01:02  nodes: 00=12% 01=10% 02=9% 
+23:01:11  waits: idle
+23:01:11  cpu: postgres-1=21m order-844d8f4b5d-sxcn4=20m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m kafka-0=10m worker-6f5b45bcc-qnrqd=9m postgres-2=7m inventory-7d98bd668c-snpv7=6m redis-7b9c6d77cc-6prln=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m 
+23:01:11  nodes: 00=12% 01=10% 02=9% 
+23:01:20  waits: idle
+23:01:20  cpu: postgres-1=21m order-844d8f4b5d-sxcn4=20m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m kafka-0=10m worker-6f5b45bcc-qnrqd=9m postgres-2=7m inventory-7d98bd668c-snpv7=6m redis-7b9c6d77cc-6prln=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m 
+23:01:20  nodes: 00=12% 01=10% 02=9% 
+23:01:31  waits: idle
+23:01:31  cpu: postgres-1=21m order-844d8f4b5d-sxcn4=20m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m kafka-0=10m worker-6f5b45bcc-qnrqd=9m postgres-2=7m inventory-7d98bd668c-snpv7=6m redis-7b9c6d77cc-6prln=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m azure-wi-webhook-controller-manager-6d555794df-qdgsr=3m keda-operator-metrics-apiserver-8657749c67-xdx6z=3m 
+23:01:31  nodes: 00=26% 01=24% 02=37% 
+23:01:40  waits: idle
+23:01:40  cpu: order-844d8f4b5d-7bnvg=1614m inventory-7d98bd668c-78tfp=972m order-844d8f4b5d-zptq7=866m inventory-7d98bd668c-9jjl7=816m postgres-1=24m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m kafka-0=10m inventory-7d98bd668c-snpv7=7m postgres-2=7m csi-azurefile-node-9mnpg=5m order-844d8f4b5d-sxcn4=4m 
+23:01:40  nodes: 00=26% 01=24% 02=37% 
+23:01:49  waits: idle
+23:01:49  cpu: order-844d8f4b5d-7bnvg=1614m inventory-7d98bd668c-78tfp=972m order-844d8f4b5d-zptq7=866m inventory-7d98bd668c-9jjl7=816m postgres-1=24m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m kafka-0=10m inventory-7d98bd668c-snpv7=7m postgres-2=7m csi-azurefile-node-9mnpg=5m order-844d8f4b5d-sxcn4=4m 
+23:01:49  nodes: 00=26% 01=24% 02=37% 
+23:01:58  waits: idle
+23:01:58  cpu: order-844d8f4b5d-7bnvg=1614m inventory-7d98bd668c-78tfp=972m order-844d8f4b5d-zptq7=866m inventory-7d98bd668c-9jjl7=816m postgres-1=24m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m kafka-0=10m inventory-7d98bd668c-snpv7=7m postgres-2=7m csi-azurefile-node-9mnpg=5m order-844d8f4b5d-sxcn4=4m 
+23:01:58  nodes: 00=26% 01=24% 02=37% 
+23:02:07  waits: idle
+23:02:07  cpu: order-844d8f4b5d-7bnvg=1614m inventory-7d98bd668c-78tfp=972m order-844d8f4b5d-zptq7=866m inventory-7d98bd668c-9jjl7=816m postgres-1=24m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m kafka-0=10m inventory-7d98bd668c-snpv7=7m postgres-2=7m csi-azurefile-node-9mnpg=5m order-844d8f4b5d-sxcn4=4m 
+23:02:07  nodes: 00=26% 01=24% 02=37% 
+23:02:16  waits: idle
+23:02:16  cpu: order-844d8f4b5d-7bnvg=1614m inventory-7d98bd668c-78tfp=972m order-844d8f4b5d-zptq7=866m inventory-7d98bd668c-9jjl7=816m postgres-1=24m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m kafka-0=10m inventory-7d98bd668c-snpv7=7m postgres-2=7m csi-azurefile-node-9mnpg=5m order-844d8f4b5d-sxcn4=4m 
+23:02:16  nodes: 00=26% 01=24% 02=37% 
+23:02:26  waits: idle
+23:02:26  cpu: order-844d8f4b5d-7bnvg=1614m inventory-7d98bd668c-78tfp=972m order-844d8f4b5d-zptq7=866m inventory-7d98bd668c-9jjl7=816m postgres-1=24m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m kafka-0=10m inventory-7d98bd668c-snpv7=7m postgres-2=7m csi-azurefile-node-9mnpg=5m order-844d8f4b5d-sxcn4=4m 
+23:02:26  nodes: 00=26% 01=24% 02=37% 
+23:02:35  waits: idle
+23:02:35  cpu: inventory-7d98bd668c-9jjl7=148m order-844d8f4b5d-zptq7=98m order-844d8f4b5d-7bnvg=25m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m inventory-7d98bd668c-snpv7=13m konnectivity-agent-6f4bcc848-cdgd7=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m order-844d8f4b5d-sxcn4=7m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m 
+23:02:35  nodes: 00=10% 01=9% 02=14% 
+23:02:44  waits: idle
+23:02:44  cpu: inventory-7d98bd668c-9jjl7=148m order-844d8f4b5d-zptq7=98m order-844d8f4b5d-7bnvg=25m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m inventory-7d98bd668c-snpv7=13m konnectivity-agent-6f4bcc848-cdgd7=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m order-844d8f4b5d-sxcn4=7m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m 
+23:02:44  nodes: 00=10% 01=9% 02=14% 
+23:02:53  waits: idle
+23:02:53  cpu: inventory-7d98bd668c-9jjl7=148m order-844d8f4b5d-zptq7=98m order-844d8f4b5d-7bnvg=25m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m inventory-7d98bd668c-snpv7=13m konnectivity-agent-6f4bcc848-cdgd7=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m order-844d8f4b5d-sxcn4=7m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m 
+23:02:53  nodes: 00=10% 01=9% 02=14% 
+23:03:03  waits: idle
+23:03:03  cpu: inventory-7d98bd668c-9jjl7=148m order-844d8f4b5d-zptq7=98m order-844d8f4b5d-7bnvg=25m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m inventory-7d98bd668c-snpv7=13m konnectivity-agent-6f4bcc848-cdgd7=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m order-844d8f4b5d-sxcn4=7m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m 
+23:03:03  nodes: 00=10% 01=9% 02=14% 
+23:03:12  waits: idle
+23:03:12  cpu: inventory-7d98bd668c-9jjl7=148m order-844d8f4b5d-zptq7=98m order-844d8f4b5d-7bnvg=25m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m inventory-7d98bd668c-snpv7=13m konnectivity-agent-6f4bcc848-cdgd7=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m order-844d8f4b5d-sxcn4=7m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m 
+23:03:12  nodes: 00=10% 01=9% 02=14% 
+23:03:22  waits: idle
+23:03:22  cpu: inventory-7d98bd668c-9jjl7=148m order-844d8f4b5d-zptq7=98m order-844d8f4b5d-7bnvg=25m postgres-1=18m konnectivity-agent-6f4bcc848-dmphr=14m inventory-7d98bd668c-snpv7=13m konnectivity-agent-6f4bcc848-cdgd7=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m order-844d8f4b5d-sxcn4=7m postgres-2=7m postgres-pooler-rw-6f4cf95d76-pqb48=6m 
+23:03:22  nodes: 00=10% 01=9% 02=14% 
+23:03:32  waits: idle
+23:03:32  cpu: order-844d8f4b5d-zptq7=22m order-844d8f4b5d-7bnvg=20m postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-snpv7=11m kafka-0=8m inventory-7d98bd668c-9jjl7=7m inventory-7d98bd668c-78tfp=7m postgres-2=6m order-844d8f4b5d-sxcn4=5m worker-6f5b45bcc-qnrqd=4m 
+23:03:32  nodes: 00=9% 01=9% 02=8% 
+23:03:42  waits: idle
+23:03:42  cpu: order-844d8f4b5d-zptq7=22m order-844d8f4b5d-7bnvg=20m postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-snpv7=11m kafka-0=8m inventory-7d98bd668c-9jjl7=7m inventory-7d98bd668c-78tfp=7m postgres-2=6m order-844d8f4b5d-sxcn4=5m worker-6f5b45bcc-qnrqd=4m 
+23:03:42  nodes: 00=9% 01=9% 02=8% 
+23:03:53  waits: idle
+23:03:53  cpu: order-844d8f4b5d-zptq7=22m order-844d8f4b5d-7bnvg=20m postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-snpv7=11m kafka-0=8m inventory-7d98bd668c-9jjl7=7m inventory-7d98bd668c-78tfp=7m postgres-2=6m order-844d8f4b5d-sxcn4=5m worker-6f5b45bcc-qnrqd=4m 
+23:03:53  nodes: 00=9% 01=9% 02=8% 
+23:04:02  waits: idle
+23:04:02  cpu: order-844d8f4b5d-zptq7=22m order-844d8f4b5d-7bnvg=20m postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-snpv7=11m kafka-0=8m inventory-7d98bd668c-9jjl7=7m inventory-7d98bd668c-78tfp=7m postgres-2=6m order-844d8f4b5d-sxcn4=5m worker-6f5b45bcc-qnrqd=4m 
+23:04:02  nodes: 00=9% 01=9% 02=8% 
+23:04:12  waits: idle
+23:04:12  cpu: order-844d8f4b5d-zptq7=22m order-844d8f4b5d-7bnvg=20m postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-snpv7=11m kafka-0=8m inventory-7d98bd668c-9jjl7=7m inventory-7d98bd668c-78tfp=7m postgres-2=6m order-844d8f4b5d-sxcn4=5m worker-6f5b45bcc-qnrqd=4m 
+23:04:12  nodes: 00=9% 01=9% 02=8% 
+23:04:21  waits: idle
+23:04:21  cpu: order-844d8f4b5d-zptq7=22m order-844d8f4b5d-7bnvg=20m postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-snpv7=11m kafka-0=8m inventory-7d98bd668c-9jjl7=7m inventory-7d98bd668c-78tfp=7m postgres-2=6m order-844d8f4b5d-sxcn4=5m worker-6f5b45bcc-qnrqd=4m 
+23:04:21  nodes: 00=9% 01=9% 02=8% 
+23:04:31  waits: idle
+23:04:31  cpu: postgres-1=18m order-844d8f4b5d-7bnvg=15m order-844d8f4b5d-zptq7=14m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m inventory-7d98bd668c-9jjl7=8m postgres-2=7m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-snpv7=4m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m 
+23:04:31  nodes: 00=9% 01=8% 02=8% 
+23:04:41  waits: idle
+23:04:41  cpu: postgres-1=18m order-844d8f4b5d-7bnvg=15m order-844d8f4b5d-zptq7=14m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m inventory-7d98bd668c-9jjl7=8m postgres-2=7m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-snpv7=4m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m 
+23:04:41  nodes: 00=9% 01=8% 02=8% 
+23:04:51  waits: idle
+23:04:51  cpu: postgres-1=18m order-844d8f4b5d-7bnvg=15m order-844d8f4b5d-zptq7=14m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m inventory-7d98bd668c-9jjl7=8m postgres-2=7m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-snpv7=4m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m 
+23:04:51  nodes: 00=9% 01=8% 02=8% 
+23:05:00  waits: idle
+23:05:00  cpu: postgres-1=18m order-844d8f4b5d-7bnvg=15m order-844d8f4b5d-zptq7=14m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m inventory-7d98bd668c-9jjl7=8m postgres-2=7m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-snpv7=4m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m 
+23:05:00  nodes: 00=9% 01=8% 02=8% 
+23:05:09  waits: idle
+23:05:09  cpu: postgres-1=18m order-844d8f4b5d-7bnvg=15m order-844d8f4b5d-zptq7=14m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m inventory-7d98bd668c-9jjl7=8m postgres-2=7m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-snpv7=4m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m 
+23:05:09  nodes: 00=9% 01=8% 02=8% 
+23:05:19  waits: idle
+23:05:19  cpu: postgres-1=18m order-844d8f4b5d-7bnvg=15m order-844d8f4b5d-zptq7=14m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m inventory-7d98bd668c-9jjl7=8m postgres-2=7m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-snpv7=4m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m 
+23:05:19  nodes: 00=9% 01=8% 02=8% 
+23:05:29  waits: idle
+23:05:29  cpu: postgres-1=18m order-844d8f4b5d-7bnvg=15m order-844d8f4b5d-zptq7=14m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m inventory-7d98bd668c-78tfp=10m kafka-0=9m inventory-7d98bd668c-9jjl7=8m postgres-2=7m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-snpv7=4m keda-operator-metrics-apiserver-8657749c67-qfrjd=4m 
+23:05:29  nodes: 00=11% 01=10% 02=10% 
+23:05:39  waits: idle
+23:05:39  cpu: postgres-1=18m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m order-844d8f4b5d-zptq7=10m order-844d8f4b5d-7bnvg=10m kafka-0=9m inventory-7d98bd668c-9jjl7=6m worker-6f5b45bcc-qnrqd=6m postgres-2=6m inventory-7d98bd668c-snpv7=5m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-78tfp=5m 
+23:05:39  nodes: 00=11% 01=10% 02=10% 
+23:05:49  waits: idle
+23:05:49  cpu: postgres-1=18m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m order-844d8f4b5d-zptq7=10m order-844d8f4b5d-7bnvg=10m kafka-0=9m inventory-7d98bd668c-9jjl7=6m worker-6f5b45bcc-qnrqd=6m postgres-2=6m inventory-7d98bd668c-snpv7=5m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-78tfp=5m 
+23:05:49  nodes: 00=11% 01=10% 02=10% 
+23:05:59  waits: idle
+23:05:59  cpu: postgres-1=18m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m order-844d8f4b5d-zptq7=10m order-844d8f4b5d-7bnvg=10m kafka-0=9m inventory-7d98bd668c-9jjl7=6m worker-6f5b45bcc-qnrqd=6m postgres-2=6m inventory-7d98bd668c-snpv7=5m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-78tfp=5m 
+23:05:59  nodes: 00=11% 01=10% 02=10% 
+23:06:10  waits: idle
+23:06:10  cpu: postgres-1=18m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m order-844d8f4b5d-zptq7=10m order-844d8f4b5d-7bnvg=10m kafka-0=9m inventory-7d98bd668c-9jjl7=6m worker-6f5b45bcc-qnrqd=6m postgres-2=6m inventory-7d98bd668c-snpv7=5m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-78tfp=5m 
+23:06:10  nodes: 00=11% 01=10% 02=10% 
+23:06:20  waits: idle
+23:06:20  cpu: postgres-1=18m konnectivity-agent-6f4bcc848-cdgd7=13m konnectivity-agent-6f4bcc848-dmphr=13m order-844d8f4b5d-zptq7=10m order-844d8f4b5d-7bnvg=10m kafka-0=9m inventory-7d98bd668c-9jjl7=6m worker-6f5b45bcc-qnrqd=6m postgres-2=6m inventory-7d98bd668c-snpv7=5m order-844d8f4b5d-sxcn4=5m inventory-7d98bd668c-78tfp=5m 
+23:06:20  nodes: 00=11% 01=10% 02=10% 
+23:06:30  waits: idle
+23:06:30  cpu: inventory-7d98bd668c-9jjl7=554m inventory-7d98bd668c-78tfp=353m inventory-7d98bd668c-snpv7=204m order-844d8f4b5d-zptq7=158m order-844d8f4b5d-7bnvg=127m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=108m postgres-1=70m postgres-2=36m order-844d8f4b5d-sxcn4=29m postgres-pooler-rw-6f4cf95d76-pqb48=18m redis-7b9c6d77cc-6prln=17m konnectivity-agent-6f4bcc848-dmphr=15m 
+23:06:30  nodes: 00=51% 01=15% 02=60% 
+23:06:40  waits: idle
+23:06:40  cpu: inventory-7d98bd668c-9jjl7=554m inventory-7d98bd668c-78tfp=353m inventory-7d98bd668c-snpv7=204m order-844d8f4b5d-zptq7=158m order-844d8f4b5d-7bnvg=127m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=108m postgres-1=70m postgres-2=36m order-844d8f4b5d-sxcn4=29m postgres-pooler-rw-6f4cf95d76-pqb48=18m redis-7b9c6d77cc-6prln=17m konnectivity-agent-6f4bcc848-dmphr=15m 
+23:06:40  nodes: 00=51% 01=15% 02=60% 
+23:06:52  waits: LWLock:WALWrite=6 IO:WalSync=1
+23:06:52  cpu: inventory-7d98bd668c-9jjl7=554m inventory-7d98bd668c-78tfp=353m inventory-7d98bd668c-snpv7=204m order-844d8f4b5d-zptq7=158m order-844d8f4b5d-7bnvg=127m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=108m postgres-1=70m postgres-2=36m order-844d8f4b5d-sxcn4=29m postgres-pooler-rw-6f4cf95d76-pqb48=18m redis-7b9c6d77cc-6prln=17m konnectivity-agent-6f4bcc848-dmphr=15m 
+23:06:52  nodes: 00=51% 01=15% 02=60% 
+23:07:04  waits: LWLock:WALWrite=8 CPU=3 IO:WalSync=1
+23:07:04  cpu: inventory-7d98bd668c-9jjl7=554m inventory-7d98bd668c-78tfp=353m inventory-7d98bd668c-snpv7=204m order-844d8f4b5d-zptq7=158m order-844d8f4b5d-7bnvg=127m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=108m postgres-1=70m postgres-2=36m order-844d8f4b5d-sxcn4=29m postgres-pooler-rw-6f4cf95d76-pqb48=18m redis-7b9c6d77cc-6prln=17m konnectivity-agent-6f4bcc848-dmphr=15m 
+23:07:04  nodes: 00=51% 01=15% 02=60% 
+23:07:17  waits: idle
+23:07:17  cpu: inventory-7d98bd668c-9jjl7=554m inventory-7d98bd668c-78tfp=353m inventory-7d98bd668c-snpv7=204m order-844d8f4b5d-zptq7=158m order-844d8f4b5d-7bnvg=127m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=108m postgres-1=70m postgres-2=36m order-844d8f4b5d-sxcn4=29m postgres-pooler-rw-6f4cf95d76-pqb48=18m redis-7b9c6d77cc-6prln=17m konnectivity-agent-6f4bcc848-dmphr=15m 
+23:07:17  nodes: 00=51% 01=15% 02=60% 
+23:07:28  waits: LWLock:WALWrite=5 IO:WalSync=1
+23:07:28  cpu: inventory-7d98bd668c-9jjl7=892m inventory-7d98bd668c-78tfp=551m inventory-7d98bd668c-snpv7=476m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=299m order-844d8f4b5d-zptq7=287m postgres-1=240m order-844d8f4b5d-7bnvg=214m worker-6f5b45bcc-qnrqd=111m order-844d8f4b5d-sxcn4=109m postgres-pooler-rw-6f4cf95d76-pqb48=102m postgres-2=70m redis-7b9c6d77cc-6prln=47m 
+23:07:28  nodes: 00=105% 01=19% 02=83% 
+23:07:43  waits: idle
+23:07:43  cpu: inventory-7d98bd668c-9jjl7=892m inventory-7d98bd668c-78tfp=551m inventory-7d98bd668c-snpv7=476m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=299m order-844d8f4b5d-zptq7=287m postgres-1=240m order-844d8f4b5d-7bnvg=214m worker-6f5b45bcc-qnrqd=111m order-844d8f4b5d-sxcn4=109m postgres-pooler-rw-6f4cf95d76-pqb48=102m postgres-2=70m redis-7b9c6d77cc-6prln=47m 
+23:07:43  nodes: 00=105% 01=19% 02=83% 
+23:07:55  waits: Client:ClientRead=1 IO:WalSync=1
+23:07:55  cpu: inventory-7d98bd668c-9jjl7=892m inventory-7d98bd668c-78tfp=551m inventory-7d98bd668c-snpv7=476m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=299m order-844d8f4b5d-zptq7=287m postgres-1=240m order-844d8f4b5d-7bnvg=214m worker-6f5b45bcc-qnrqd=111m order-844d8f4b5d-sxcn4=109m postgres-pooler-rw-6f4cf95d76-pqb48=102m postgres-2=70m redis-7b9c6d77cc-6prln=47m 
+23:07:55  nodes: 00=105% 01=19% 02=83% 
+23:08:10  waits: LWLock:WALWrite=8 CPU=2 IO:WalSync=1
+23:08:10  cpu: inventory-7d98bd668c-9jjl7=892m inventory-7d98bd668c-78tfp=551m inventory-7d98bd668c-snpv7=476m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=299m order-844d8f4b5d-zptq7=287m postgres-1=240m order-844d8f4b5d-7bnvg=214m worker-6f5b45bcc-qnrqd=111m order-844d8f4b5d-sxcn4=109m postgres-pooler-rw-6f4cf95d76-pqb48=102m postgres-2=70m redis-7b9c6d77cc-6prln=47m 
+23:08:10  nodes: 00=105% 01=19% 02=83% 
+23:08:24  waits: idle
+23:08:24  cpu: inventory-7d98bd668c-9jjl7=892m inventory-7d98bd668c-78tfp=551m inventory-7d98bd668c-snpv7=476m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=299m order-844d8f4b5d-zptq7=287m postgres-1=240m order-844d8f4b5d-7bnvg=214m worker-6f5b45bcc-qnrqd=111m order-844d8f4b5d-sxcn4=109m postgres-pooler-rw-6f4cf95d76-pqb48=102m postgres-2=70m redis-7b9c6d77cc-6prln=47m 
+23:08:24  nodes: 00=105% 01=19% 02=83% 
+23:08:33  waits: idle
+23:08:33  cpu: inventory-7d98bd668c-78tfp=413m inventory-7d98bd668c-9jjl7=405m inventory-7d98bd668c-snpv7=340m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=245m postgres-1=235m order-844d8f4b5d-zptq7=167m postgres-pooler-rw-6f4cf95d76-pqb48=134m order-844d8f4b5d-sxcn4=126m order-844d8f4b5d-7bnvg=124m worker-6f5b45bcc-qnrqd=114m redis-7b9c6d77cc-6prln=48m postgres-2=46m 
+23:08:33  nodes: 00=89% 01=14% 02=57% 
+23:08:43  waits: idle
+23:08:43  cpu: inventory-7d98bd668c-78tfp=413m inventory-7d98bd668c-9jjl7=405m inventory-7d98bd668c-snpv7=340m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=245m postgres-1=235m order-844d8f4b5d-zptq7=167m postgres-pooler-rw-6f4cf95d76-pqb48=134m order-844d8f4b5d-sxcn4=126m order-844d8f4b5d-7bnvg=124m worker-6f5b45bcc-qnrqd=114m redis-7b9c6d77cc-6prln=48m postgres-2=46m 
+23:08:43  nodes: 00=89% 01=14% 02=57% 
+23:08:52  waits: idle
+23:08:52  cpu: inventory-7d98bd668c-78tfp=413m inventory-7d98bd668c-9jjl7=405m inventory-7d98bd668c-snpv7=340m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=245m postgres-1=235m order-844d8f4b5d-zptq7=167m postgres-pooler-rw-6f4cf95d76-pqb48=134m order-844d8f4b5d-sxcn4=126m order-844d8f4b5d-7bnvg=124m worker-6f5b45bcc-qnrqd=114m redis-7b9c6d77cc-6prln=48m postgres-2=46m 
+23:08:52  nodes: 00=89% 01=14% 02=57% 
+23:09:01  waits: idle
+23:09:01  cpu: inventory-7d98bd668c-78tfp=413m inventory-7d98bd668c-9jjl7=405m inventory-7d98bd668c-snpv7=340m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=245m postgres-1=235m order-844d8f4b5d-zptq7=167m postgres-pooler-rw-6f4cf95d76-pqb48=134m order-844d8f4b5d-sxcn4=126m order-844d8f4b5d-7bnvg=124m worker-6f5b45bcc-qnrqd=114m redis-7b9c6d77cc-6prln=48m postgres-2=46m 
+23:09:01  nodes: 00=89% 01=14% 02=57% 
+23:09:11  waits: idle
+23:09:11  cpu: inventory-7d98bd668c-78tfp=413m inventory-7d98bd668c-9jjl7=405m inventory-7d98bd668c-snpv7=340m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=245m postgres-1=235m order-844d8f4b5d-zptq7=167m postgres-pooler-rw-6f4cf95d76-pqb48=134m order-844d8f4b5d-sxcn4=126m order-844d8f4b5d-7bnvg=124m worker-6f5b45bcc-qnrqd=114m redis-7b9c6d77cc-6prln=48m postgres-2=46m 
+23:09:11  nodes: 00=89% 01=14% 02=57% 
+23:09:20  waits: idle
+23:09:20  cpu: inventory-7d98bd668c-78tfp=413m inventory-7d98bd668c-9jjl7=405m inventory-7d98bd668c-snpv7=340m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=245m postgres-1=235m order-844d8f4b5d-zptq7=167m postgres-pooler-rw-6f4cf95d76-pqb48=134m order-844d8f4b5d-sxcn4=126m order-844d8f4b5d-7bnvg=124m worker-6f5b45bcc-qnrqd=114m redis-7b9c6d77cc-6prln=48m postgres-2=46m 
+23:09:20  nodes: 00=89% 01=14% 02=57% 
+23:09:30  waits: idle
+23:09:30  cpu: inventory-7d98bd668c-78tfp=413m inventory-7d98bd668c-9jjl7=405m inventory-7d98bd668c-snpv7=340m envoy-default-flash-seat-04448cad-6b4985f56d-l8xft=245m postgres-1=235m order-844d8f4b5d-zptq7=167m postgres-pooler-rw-6f4cf95d76-pqb48=134m order-844d8f4b5d-sxcn4=126m order-844d8f4b5d-7bnvg=124m worker-6f5b45bcc-qnrqd=114m redis-7b9c6d77cc-6prln=48m postgres-2=46m 
+23:09:30  nodes: 00=9% 01=8% 02=8% 
+23:09:40  waits: idle
+23:09:40  cpu: postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=12m worker-6f5b45bcc-qnrqd=11m order-844d8f4b5d-sxcn4=8m order-844d8f4b5d-7bnvg=8m postgres-2=6m order-844d8f4b5d-zptq7=5m redis-7b9c6d77cc-6prln=5m inventory-7d98bd668c-78tfp=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m 
+23:09:40  nodes: 00=9% 01=8% 02=8% 
+23:09:49  waits: idle
+23:09:49  cpu: postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=12m worker-6f5b45bcc-qnrqd=11m order-844d8f4b5d-sxcn4=8m order-844d8f4b5d-7bnvg=8m postgres-2=6m order-844d8f4b5d-zptq7=5m redis-7b9c6d77cc-6prln=5m inventory-7d98bd668c-78tfp=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m 
+23:09:49  nodes: 00=9% 01=8% 02=8% 
+23:09:58  waits: idle
+23:09:58  cpu: postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=12m worker-6f5b45bcc-qnrqd=11m order-844d8f4b5d-sxcn4=8m order-844d8f4b5d-7bnvg=8m postgres-2=6m order-844d8f4b5d-zptq7=5m redis-7b9c6d77cc-6prln=5m inventory-7d98bd668c-78tfp=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m 
+23:09:58  nodes: 00=9% 01=8% 02=8% 
+23:10:08  waits: idle
+23:10:08  cpu: postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=12m worker-6f5b45bcc-qnrqd=11m order-844d8f4b5d-sxcn4=8m order-844d8f4b5d-7bnvg=8m postgres-2=6m order-844d8f4b5d-zptq7=5m redis-7b9c6d77cc-6prln=5m inventory-7d98bd668c-78tfp=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m 
+23:10:08  nodes: 00=9% 01=8% 02=8% 
+23:10:17  waits: idle
+23:10:17  cpu: postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=12m worker-6f5b45bcc-qnrqd=11m order-844d8f4b5d-sxcn4=8m order-844d8f4b5d-7bnvg=8m postgres-2=6m order-844d8f4b5d-zptq7=5m redis-7b9c6d77cc-6prln=5m inventory-7d98bd668c-78tfp=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m 
+23:10:17  nodes: 00=9% 01=8% 02=8% 
+23:10:27  waits: idle
+23:10:27  cpu: postgres-1=19m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=13m kafka-0=12m worker-6f5b45bcc-qnrqd=11m order-844d8f4b5d-sxcn4=8m order-844d8f4b5d-7bnvg=8m postgres-2=6m order-844d8f4b5d-zptq7=5m redis-7b9c6d77cc-6prln=5m inventory-7d98bd668c-78tfp=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m 
+23:10:27  nodes: 00=9% 01=8% 02=8% 
+23:10:36  waits: idle
+23:10:36  cpu: postgres-1=17m konnectivity-agent-6f4bcc848-cdgd7=14m konnectivity-agent-6f4bcc848-dmphr=14m auditor-67fdf5645b-bl7nn=11m kafka-0=11m worker-6f5b45bcc-qnrqd=11m postgres-2=8m inventory-7d98bd668c-78tfp=7m order-844d8f4b5d-7bnvg=6m order-844d8f4b5d-zptq7=6m postgres-pooler-rw-6f4cf95d76-pqb48=5m order-844d8f4b5d-sxcn4=5m 
+23:10:36  nodes: 00=12% 01=10% 02=10% 
+23:10:46  waits: idle
+23:10:46  cpu: postgres-1=17m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m auditor-67fdf5645b-bl7nn=11m kafka-0=11m worker-6f5b45bcc-qnrqd=11m postgres-2=8m order-844d8f4b5d-zptq7=6m order-844d8f4b5d-7bnvg=6m order-844d8f4b5d-sxcn4=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m 
+23:10:46  nodes: 00=12% 01=10% 02=10% 
+23:10:56  waits: idle
+23:10:56  cpu: postgres-1=17m konnectivity-agent-6f4bcc848-dmphr=14m konnectivity-agent-6f4bcc848-cdgd7=14m auditor-67fdf5645b-bl7nn=11m kafka-0=11m worker-6f5b45bcc-qnrqd=11m postgres-2=8m order-844d8f4b5d-zptq7=6m order-844d8f4b5d-7bnvg=6m order-844d8f4b5d-sxcn4=5m postgres-pooler-rw-6f4cf95d76-pqb48=5m cnpg-cloudnative-pg-57d85d6754-5n5dt=4m 
+23:10:56  nodes: 00=12% 01=10% 02=10% 

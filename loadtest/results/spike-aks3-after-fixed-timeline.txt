@@ -1,0 +1,48 @@
+23:35:46  nodes at start: 3
+23:35:49  fixed: event 8128a4b9-3921-46e2-b66f-4e5ff00f7795 seeded, sale opens in 300s
+23:35:45  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:35:57  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:36:10  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:36:22  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:36:34  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:36:47  inventory=1/1 (cpu 10%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:36:59  inventory=1/1 (cpu 10%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:37:11  inventory=1/1 (cpu 10%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:37:24  inventory=1/1 (cpu 10%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:37:36  inventory=1/1 (cpu 10%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:37:48  inventory=1/1 (cpu 5%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:38:01  inventory=1/1 (cpu 5%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:38:16  starting k6 in Container Instances
+23:38:13  inventory=1/1 (cpu 5%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:38:26  inventory=1/1 (cpu 5%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:38:38  inventory=1/1 (cpu 5%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:38:51  inventory=1/1 (cpu 4%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:39:03  inventory=1/1 (cpu 4%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:39:16  inventory=1/1 (cpu 4%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:39:28  inventory=1/1 (cpu 4%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:39:40  inventory=1/1 (cpu 4%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:39:52  inventory=1/1 (cpu 8%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:40:04  inventory=1/1 (cpu 8%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:40:16  inventory=1/1 (cpu 8%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:40:28  inventory=1/1 (cpu 8%)  order=1/1 (cpu 1%)  worker=1/1 (lag 0)  
+23:40:46  sale opens, spike starts (peak 400 buyers/s)
+23:40:40  inventory=1/1 (cpu 8%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:40:54  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:41:06  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:41:19  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:41:32  inventory=1/1 (cpu 4%)  order=1/1 (cpu 2%)  worker=1/1 (lag 0)  
+23:41:44  inventory=1/1 (cpu 625%)  order=1/1 (cpu 54%)  worker=1/1 (lag 0)  
+23:41:57  inventory=1/1 (cpu 625%)  order=1/1 (cpu 54%)  worker=1/1 (lag 0)  
+23:42:09  inventory=1/1 (cpu 625%)  order=1/1 (cpu 54%)  worker=1/1 (lag 0)  
+23:42:21  inventory=1/1 (cpu 625%)  order=1/1 (cpu 54%)  worker=1/1 (lag 0)  
+23:42:33  inventory=1/1 (cpu 625%)  order=1/1 (cpu 54%)  worker=1/1 (lag 20)  
+23:42:45  inventory=1/1 (cpu 794%)  order=1/1 (cpu 93%)  worker=1/1 (lag 20)  
+23:42:57  inventory=1/1 (cpu 794%)  order=1/1 (cpu 93%)  worker=1/1 (lag 0)  
+23:43:09  inventory=1/1 (cpu 794%)  order=1/1 (cpu 93%)  worker=1/1 (lag 0)  
+23:43:21  inventory=1/1 (cpu 794%)  order=1/1 (cpu 93%)  worker=1/1 (lag 0)  
+23:43:35  spike over
+23:43:36  nodes at end: 3
+23:43:39  inventory-5b9b87454d-7kf2m on aks-system-28345473-vmss000000 created 2026-12-17T17:31:42Z ready 2026-12-17T17:31:53Z
+23:43:40  order-844d8f4b5d-sxcn4 on aks-system-28345473-vmss000000 created 2026-12-17T15:23:27Z ready 2026-12-17T15:25:53Z
+23:43:34  inventory=1/1 (cpu 794%)  order=1/1 (cpu 93%)  worker=1/1 (lag 0)  
+23:43:42  audit: {"finishedAt":"2026-12-17T17:43:42.754738353Z","soldSeats":1022,"paidSeats":1022,"tickets":1022,"violations":[],"pendingMismatches":0,"consistent":true}
