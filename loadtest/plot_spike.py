@@ -35,7 +35,7 @@ def seconds_of_day(clock):
 def read_timeline(run):
     """Returns (sale opening as seconds of day, [(seconds since opening, ready inventory pods)])."""
     lines = (RESULTS / f"spike-{run}-timeline.txt").read_text(encoding="utf-8").splitlines()
-    opened = next(seconds_of_day(line[:8]) for line in lines if "sale opens" in line)
+    opened = next(seconds_of_day(line[:8]) for line in lines if "spike starts" in line)
     pods = []
     for line in lines:
         match = re.search(r"inventory=\d+/(\d*)", line)
