@@ -25,7 +25,7 @@ field() {
 # grace period, so the verdict is about the final state and not about work still in flight.
 final_audit() {
     report=""
-    for attempt in $(seq 1 36); do
+    for attempt in $(seq 1 60); do
         report=$(audit)
         if [ -n "$report" ] && [ "$(field pendingMismatches "$report")" = 0 ]; then
             break

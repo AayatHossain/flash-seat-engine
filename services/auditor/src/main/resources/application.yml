@@ -11,8 +11,9 @@ server:
 flashseat:
   audit:
     interval: 30s
-    # Services agree within seconds (tickets arrive through Kafka), so only mismatches older than this count.
-    grace-period: 60s
+    # Only mismatches older than this count. Tickets catch up within seconds, but a paid order whose webhook
+    # was lost waits for the payment reconciler: stuck after 2 minutes, checked every minute. So 4 minutes.
+    grace-period: 4m
     # Read from the replica in deployments, so auditing never slows down a sale.
     inventory:
       url: ${AUDIT_INVENTORY_URL:jdbc:postgresql://localhost:5432/inventory}

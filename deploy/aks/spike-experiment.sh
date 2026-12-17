@@ -80,6 +80,11 @@ for pod in $(kubectl get pods -l 'app in (inventory,order)' -o name); do
     note "$(kubectl get "$pod" -o jsonpath='{.metadata.name} on {.spec.nodeName} created {.metadata.creationTimestamp} ready {.status.conditions[?(@.type=="Ready")].lastTransitionTime}')"
 done
 
-# The auditor waits 60 s before it calls a mismatch real, so give tickets time to catch up first.
-sleep 75
-note "audit: $(audit)"
+# Tickets and lost webhooks are finished asynchronously; wait until nothing is left in the auditor's
+# grace period, so the verdict is about the final state and not about work still in flight.
+for attempt in $(seq 1 60); do
+    report=$(audit)
+    echo "$report" | grep -q '"pendingMismatches":0' && break
+    sleep 5
+done
+note "audit: $report"
