@@ -9,6 +9,9 @@ spec:
   instances: {{ .Values.postgres.instances }}
   storage:
     size: {{ .Values.postgres.storage }}
+    {{- with .Values.postgres.storageClass }}
+    storageClass: {{ . }}
+    {{- end }}
   resources:
     {{- toYaml .Values.postgres.resources | nindent 4 }}
   # One login role per service, plus a read-only one for the auditor. Passwords come from the db-* secrets.

@@ -111,6 +111,9 @@ postgres:
   # A primary and one streaming replica, failover handled by the CloudNativePG operator.
   instances: 2
   storage: 1Gi
+  # Empty means the cluster's default. Every commit waits for a disk write, so the disk's write rate can cap
+  # how many holds per second the whole system can take.
+  storageClass: ""
   resources:
     requests: { cpu: 100m, memory: 256Mi }
     limits: { memory: 512Mi }
