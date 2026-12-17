@@ -32,8 +32,19 @@ What we saw:
 
 Same throughput with more requests in flight means each request waits longer behind something the pods
 share: the Postgres primary (which runs on a 100m CPU request and a 1 GiB disk next to everything else), the
-single PgBouncer, or the nodes themselves. The extra pods' CPU comes from those same three nodes, which may be
-why more pods made it slower rather than only no faster. Which part is the limit was not measured.
+single PgBouncer, or the nodes themselves.
+
+A third session measured it (`deploy/aks/watch-database.sh`, RESULTS.md section 6, "Finding the
+bottleneck"):
+
+- **Placement came first.** AKS add-ons reserve almost all of one node's CPU requests while using little of
+  it, so the scheduler stacked two of three inventory pods on the node that also runs the gateway, Redis and
+  the Postgres primary. That node ran at 105% CPU while the add-on node idled at 19%. Allowing at most one
+  inventory pod per node raised a pre-scaled sale from 144 to 160 holds answered per second to 236, and
+  doubled the seats sold.
+- **Then a ceiling of about 230 holds per second** appears in every well-placed run, with one pod or three.
+  Postgres itself was mostly idle, but at times up to 39 queries waited for the write-ahead log flush, which
+  points at the 1 GiB Standard SSD under it. Not yet proven.
 
 ## Decision
 
@@ -44,8 +55,12 @@ why more pods made it slower rather than only no faster. Which part is the limit
   Pods beyond that only add waiting. On the current cluster one pod already reaches it, so a second pod is
   worth having for availability, not for speed. The chart keeps 3 as the upper limit for a cluster with a
   stronger database.
-- **The next capacity work is on the shared tier, not the pods:** find which part limits it (Postgres CPU,
-  its disk, or PgBouncer), then give that part more room, and only then raise the pre-scaled pod count.
+- **At most one inventory pod per node on AKS** (`strictSpread`), with a CPU request small enough to fit
+  beside the add-ons. A copy that would share a node waits instead; with 3 nodes and at most 3 pods this
+  never happens while all nodes are up.
+- **The next capacity work is on the database's disk, not the pods:** rerun on a faster disk
+  (`postgres.storageClass`) to confirm the log flush is the ceiling, and only then raise the pre-scaled pod
+  count. Turning off synchronous commit is ruled out: it would buy speed with sold seats lost in a crash.
 - The 5-minute scale-down window stays. The experiment script now waits for the warm-up's CPU reading to fade
   before it raises the pod limit, so that runs start from the same state.
 
@@ -58,5 +73,7 @@ why more pods made it slower rather than only no faster. Which part is the limit
 - These results are for a small cluster where the database shares three burstable nodes with everything
   else, and come from two runs per setup. Run-to-run noise is large (for example hold p50 of 324 ms and
   755 ms for the two reactive runs), so only differences far larger than that are claimed.
+- With one node down, a third inventory pod stays Pending rather than doubling up. Two pods on two nodes
+  are still enough for the current ceiling.
 - The ranking can change once the shared tier has headroom: then extra pods should add throughput, and the
   same experiment should be run again.

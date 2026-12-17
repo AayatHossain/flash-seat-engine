@@ -238,13 +238,61 @@ the order fixed, reactive, pre-scaled, then again.
 - **More pods did not serve more buyers.** Pre-scaled pods were ready four minutes before the sale, but with 3
   pods instead of 1 the answered requests per second stayed the same and the median hold time almost tripled.
   The single pod used 1 to 1.2 vCPU (of a 2-CPU limit); three pods used about 2.5 vCPU together for the
-  same work. So the limit is something the pods share: the Postgres primary, its disk, PgBouncer or the
-  nodes themselves. This was not measured further, and it is the next thing to find.
-- The same pattern as on one machine (section 1): extra replicas help only until a shared part is the
-  bottleneck. Here that point is reached much earlier, at about 230 holds per second, because the whole
-  cluster has less CPU than the machine in section 1 and the database shares it with everything else.
+  same work. So the limit is something the pods share. The next section finds it.
 - Two runs per setup is few, and the runs vary a lot (the two reactive runs: hold p50 324 and 755 ms). Only
   differences far larger than that are claimed.
+
+### Finding the bottleneck
+
+A third session (also 2026-12-17, a new cluster of the same size) ran pre-scaled sales with
+`deploy/aks/watch-database.sh` recording, every 10 s or so, what Postgres' active queries were waiting for,
+the CPU of the busiest pods and of each node, and where each pod ran (`results/watch-aks3-*`,
+`results/placement-aks3-*`).
+
+**The database was not the first limit.** During the spike Postgres had 0 to 2 active queries in most
+samples and used about 0.24 vCPU. PgBouncer used about 0.13 vCPU, the Envoy gateway 0.3 and Redis 0.05.
+
+**Where the pods ran was.** In the busiest minute of the second pre-scaled run:
+
+| Node | CPU used | What ran there |
+|---|---:|---|
+| 00 | **105%** | the gateway, Redis, the Postgres primary, **two of the three inventory pods** |
+| 01 | **19%** | one order pod, and AKS add-ons (metrics-server, KEDA, CoreDNS) |
+| 02 | 83% | one inventory pod, Kafka, the Postgres replica, PgBouncer |
+
+The add-ons reserve 1,769m of node 01's 1,900m of CPU requests while using a fraction of that, so the
+scheduler saw node 01 as full and put a second inventory pod on node 00. The inventory pod on node 02 used
+892m; the two on node 00 got about 500m each. The spread rule only asked the scheduler to *try* to place
+copies on different nodes.
+
+**The change:** on AKS, inventory now runs at most one pod per node (`strictSpread`, which makes the spread
+rule `DoNotSchedule`), with a 120m CPU request so that a pod fits beside the add-ons. Pre-scaled at 400
+buyers/s on the same cluster:
+
+| Run | Answered requests/s at the peak | Holds answered/s | Holds turned away/s | Hold p50 at the peak | Unexpected errors | Seats sold | Audit |
+|---|---:|---:|---:|---:|---:|---:|---|
+| before, run 1 | 428 | 144 | 108 | 1,275 ms | 0.85% | 770 | consistent |
+| before, run 2 | 455 | 160 | 100 | 1,209 ms | 0.36% | 843 | consistent |
+| **after** | **602** | **236** | **62** | **861 ms** | **0.00%** | **1,776** | consistent |
+| fixed, 1 pod (same cluster, after the change) | 430 | 160 | 68 | 318 ms | 0.00% | 1,022 | consistent |
+
+With one inventory pod per node, node 01 worked at 50 to 59% instead of 15 to 19%, and the pre-scaled sale
+served about 50% more holds, turned away about 40% fewer and sold twice as many seats.
+
+What this does and does not show:
+
+- **Placement explains most of the variation between runs.** In the second session the three pre-scaled
+  pods happened to land one per node and reached 226 holds/s; in this session's fixed run the single pod
+  landed on the crowded node 00 and reached only 160. The strict spread makes the good placement certain
+  instead of lucky.
+- **With good placement, every run levels off at about 230 holds per second, with one pod or three**
+  (session 2: fixed 211 to 246, pre-scaled 226 to 229; session 3: 236). So a shared limit remains. The
+  likely one is Postgres' commit: every hold waits for its write-ahead log to be flushed to a 1 GiB Standard
+  SSD, which Azure caps at about 500 operations per second. In one sample of the "after" run, 39 queries
+  were queued for the log flush (`LWLock:WALWrite`). This was not proven; the test is to rerun on a faster
+  disk (`postgres.storageClass`), not to turn off synchronous commit, which would trade sold seats for speed.
+- Three pods still have the higher median hold time (861 ms against 318 ms for one): more requests in
+  flight wait in the same queue for the log flush.
 
 ### Failure tests on AKS
 
@@ -290,7 +338,8 @@ test then lost nothing.
 | The auditor judged orders after 60 s, but the payment reconciler needs up to 3 minutes | False "sold without payment" reports after a lost webhook | Fixed: 4-minute grace period, and the tests wait until nothing is pending |
 | The fake payment provider kept payments in one pod's memory | With several order pods, the reconciler on another pod could never finish an order | Fixed: the fake provider stores its payments in Postgres |
 | The autoscaler still saw the warm-up's CPU when an experiment raised the pod limit | Pods added before the sale were removed in the middle of it (section 6) | Fixed in the experiment script; the general risk is why sales pre-scale (ADR 0005) |
-| On AKS, more API pods do not serve more buyers | Same throughput with 3 pods as with 1, three times the hold latency | Open: find the shared bottleneck (Postgres CPU, its disk or PgBouncer) |
+| On AKS, the scheduler stacked two inventory pods on the node with the gateway, Redis and Postgres | That node ran at 105% CPU while another idled at 19%; pre-scaled sales served a third fewer holds | Fixed: one inventory pod per node on AKS (section 6), +50% holds served |
+| With good placement, holds level off at about 230 per second with 1 pod or 3 | More pods do not raise the ceiling; up to 39 queries wait for Postgres' log flush | Open: likely the 1 GiB Standard SSD's write rate; to test on a faster disk |
 | Checkout steps (order, pay, webhook) are slow under load: p50 about 300 ms | Not yet explained. One earlier trace showed 56 ms of a 76 ms order → inventory call spent outside inventory (the NGINX hop) | Open: to investigate |
 
 ## Reproduce
@@ -315,5 +364,6 @@ sh deploy/kind/worker-backlog-test.sh 1500
 # Azure: create the cluster with a fixed node count (infra/README.md), deploy, then
 deploy/aks/spike-experiment.sh fixed aks2-fixed-1 400      # also: reactive, prescaled
 deploy/aks/failure-test.sh                                 # all scenarios, or name some
+deploy/aks/watch-database.sh watch.txt &                   # what the database tier is doing during a run
 python loadtest/plot_spike.py docs/images/aks-autoscaling-spike.png fixed=aks2-fixed-1 reactive=aks2-reactive-1 prescaled=aks2-prescaled-1
 ```
