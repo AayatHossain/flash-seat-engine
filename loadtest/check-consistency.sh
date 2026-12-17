@@ -4,12 +4,20 @@
 #   - the seats Inventory marked SOLD are exactly the seats of the PAID orders,
 #   - every sold seat got exactly one ticket.
 # Exits 1 if anything does not add up.   Usage: loadtest/check-consistency.sh <event-id>
+# TARGET=k8s (or kind) checks the cluster kubectl points at, instead of Docker Compose.
 set -eu
 EVENT=${1:?usage: check-consistency.sh <event-id>}
 
-query() {
-    docker compose exec -T postgres psql -q -t -A -U "$1" -d "$2" -c "$3"
-}
+if [ "${TARGET:-compose}" != compose ]; then
+    PRIMARY=$(kubectl get pod -l cnpg.io/instanceRole=primary -o name)
+    query() {
+        kubectl exec -i "$PRIMARY" -c postgres -- psql -q -t -A -U postgres -d "$2" -c "$3"
+    }
+else
+    query() {
+        docker compose exec -T postgres psql -q -t -A -U "$1" -d "$2" -c "$3"
+    }
+fi
 
 paid_seats() {
     query orders orders "SELECT coalesce(sum(cardinality(seat_ids)), 0) FROM orders WHERE event_id = '$EVENT' AND status = 'PAID'"
