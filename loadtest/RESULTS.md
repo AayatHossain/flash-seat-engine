@@ -1,6 +1,6 @@
 # Load and failure test results
 
-Measured on 2026-11-29 (load tests), 2026-11-30 (failure tests) and 2026-12-06 (autoscaling on Kubernetes). Every number below comes from a real run of the scripts in this folder or in `deploy/kind`.
+Measured on 2026-11-29 (load tests), 2026-11-30 (failure tests), 2026-12-06 (autoscaling on Kubernetes) and 2026-12-17 (Azure). Every number below comes from a real run of the scripts in this folder or in `deploy/kind` and `deploy/aks`.
 
 ## Setup
 
@@ -182,6 +182,100 @@ the worker is paused at 0 pods, as if it were down, while 1,500 buyers each try 
 
 Audit afterwards: **consistent, 1,311 sold / 1,311 paid / 1,311 tickets** (both sales together).
 
+## 6. On Azure Kubernetes Service
+
+The same Helm chart on AKS (ADR 0004), measured on 2026-12-17:
+
+- **Cluster:** 3 nodes of Standard_B2as_v2 (2 burstable vCPUs, 8 GiB), node count pinned so it cannot change
+  during a run. AKS's own add-ons reserve about 2.3 of the 5.7 allocatable vCPUs.
+- Postgres primary and streaming replica (CloudNativePG, 100m CPU request, 1 GiB disk each), one PgBouncer
+  pod (25 connections per database), one Kafka broker, Redis. Inventory and order request 200m CPU.
+- **k6 runs in Azure Container Instances** in the same region (`run-aci.sh`), so the load generator does not
+  share the cluster's CPUs.
+- Every buyer now also pays at the fake payment provider before its webhook arrives. The provider keeps its
+  payments in Postgres, so every order pod sees the same ones.
+
+### Autoscaling: fixed, reactive and pre-scaled
+
+`deploy/aks/spike-experiment.sh <arm> <run> 400`: a sale of 20,000 seats; buyers arrive at up to 400 per
+second (10 s ramp, 120 s at the peak, 10 s down), join the waiting room and hold one random seat, and 20% of
+the winners pay. Before each run the database is cleaned and a short warm-up runs. Each setup ran twice, in
+the order fixed, reactive, pre-scaled, then again.
+
+- **fixed:** 1 inventory pod and 1 order pod.
+- **reactive:** 1 to 3 pods each, on CPU (70% of the request).
+- **pre-scaled:** the same, plus inventory's sale calendar, which asks for 3 pods from 10 minutes before the
+  sale opens.
+
+| Run | Answered requests/s at the peak | Holds answered/s | Holds turned away/s | Hold p50 at the peak | Hold p99, whole run | Audit |
+|---|---:|---:|---:|---:|---:|---|
+| fixed 1 | 533 | 211 | 49 | 335 ms | 1,157 ms | consistent, 1,648 sold |
+| fixed 2 | 608 | 246 | 44 | 286 ms | 907 ms | consistent, 1,920 sold |
+| reactive 1 | 591 | 230 | 53 | 324 ms | 2,826 ms | consistent, 2,063 sold |
+| reactive 2 | 534 | 210 | 58 | 755 ms | 2,314 ms | consistent, 1,570 sold |
+| pre-scaled 1 | 579 | 226 | 62 | 909 ms | 2,112 ms | consistent, 1,731 sold |
+| pre-scaled 2 | 587 | 229 | 61 | 875 ms | 2,156 ms | consistent, 1,734 sold |
+
+"At the peak" is 15 to 125 s after the sale opened; the numbers come from k6's per-request output
+(`plot_spike.py` and the timelines in `results/spike-aks2-*`).
+
+![Inventory pods, turned-away requests and hold p99 for all six runs](../docs/images/aks-autoscaling-spike.png)
+
+**What this shows** (the decision is in ADR 0005)
+
+- **All six audits are consistent:** every sold seat is paid for and has a ticket. The first AKS session
+  (2026-12-16) had 5 seats sold without payment in its reactive run. Its logs were gone with the cluster, so
+  the cause is not proven, but the code showed two likely ones: the auditor judged orders after 60 s while
+  the payment reconciler needs up to 3 minutes, and the fake provider kept its payments in one pod's memory,
+  so the reconciler on another pod could never finish an order. Both are fixed, and no run showed it again.
+- **Reactive scaling is too slow for a sale this short.** The CPU reading lags by about a minute; the extra
+  pods were ready 100 to 110 s into a 140 s spike, and while they joined the hold p99 jumped to about 8 s.
+- **In reactive run 2 the autoscaler removed pods mid-sale.** It still saw the warm-up's CPU, added two pods
+  before the sale, and its 5-minute scale-down window ran out a minute into the sale: 3 pods → 1 → 3. 366
+  requests on the removed pods hung until k6 gave up after 60 s, and the hold p99 reached 11 s. This was a
+  side effect of the script, now fixed (it waits for the warm-up's CPU to fade), but the same thing can happen
+  after any traffic shortly before a sale.
+- **More pods did not serve more buyers.** Pre-scaled pods were ready four minutes before the sale, but with 3
+  pods instead of 1 the answered requests per second stayed the same and the median hold time almost tripled.
+  The single pod used 1 to 1.2 vCPU (of a 2-CPU limit); three pods used about 2.5 vCPU together for the
+  same work. So the limit is something the pods share: the Postgres primary, its disk, PgBouncer or the
+  nodes themselves. This was not measured further, and it is the next thing to find.
+- The same pattern as on one machine (section 1): extra replicas help only until a shared part is the
+  bottleneck. Here that point is reached much earlier, at about 230 holds per second, because the whole
+  cluster has less CPU than the machine in section 1 and the database shares it with everything else.
+- Two runs per setup is few, and the runs vary a lot (the two reactive runs: hold p50 324 and 755 ms). Only
+  differences far larger than that are claimed.
+
+### Failure tests on AKS
+
+`deploy/aks/failure-test.sh`: the same sale as in section 4 (6,000 buyers for 600 seats). 10 s after the
+first seat is sold, one part is killed with no grace period (`kubectl delete --grace-period=0 --force`), and
+Kubernetes brings it back. "Back in" is the time until the part is ready again. Autoscaling keeps its normal
+settings, so each service starts the sale with one pod.
+
+| Fault | Back in | Unexpected errors seen by buyers | Final state | Auditor |
+|---|---:|---|---|---|
+| Inventory pod killed | 16 s | 0 of 13,873; 6,565 requests turned away with 503 | 292 paid, 292 tickets | consistent |
+| Order pod killed | 30 s | 0 of 30,852 | 373 paid, 373 tickets | consistent |
+| Ticket worker killed | 25 s | 0 of 31,428 | 591 paid, 591 tickets | consistent |
+| Kafka killed (before the fix below) | 16 s | 0 of 31,436 | 600 paid, **561 tickets** | **39 paid without a ticket** |
+| Kafka killed (after the fix) | 16 s | 0 of 31,453 | 600 paid, 600 tickets | consistent |
+| Redis killed | 18 s | 0 of 18,931 | 593 paid, 593 tickets | consistent |
+| Postgres primary killed (failover to the replica) | 54 s | 20 of 21,172 (holds, payments, webhooks); 4,301 turned away with 503; event page p99 6 s | 580 paid, 580 tickets: 19 more than the buyers saw complete, whose payment went through but whose reply was lost | consistent |
+| Every webhook delivered twice | – | 0 of 32,065 | 600 paid, 600 tickets | consistent |
+
+Buyers in the test do not retry, so a fault that turns them away also means fewer sales. After the runs,
+some orders were left in HELD (4 to 23) and PAYMENT_PENDING (3 to 16): their buyers' requests were cut off,
+and nobody was charged for a seat they did not get.
+
+**The Kafka bug.** The Kafka image declares its data folder as a volume of its own. Our persistent disk was
+mounted one level above it, so that volume hid the disk and Kafka wrote to the node. When the pod was
+killed, Kafka came back empty: the topic's offsets started again at 0, and the 39 "order paid" events the
+worker had not read yet were gone. The order service had done its part (every outbox row was marked sent
+only after Kafka confirmed it, and nothing was dead-lettered). Docker Compose mounts the exact folder, which
+is why section 4 never showed this. The fix (`02298e9`) mounts the disk on the data folder itself; the same
+test then lost nothing.
+
 ## Problems the load tests found
 
 | Problem | Effect | Status |
@@ -192,6 +286,11 @@ Audit afterwards: **consistent, 1,311 sold / 1,311 paid / 1,311 tickets** (both 
 | Heap allowed to take 75% of the container | JVM internals (about 125 MB) left no headroom; a replica ran out of memory | Fixed: heap is 50% |
 | No limit on requests in flight (virtual threads accept everything) | Above capacity, requests queue until the heap is full, and the replica never recovers | Fixed: load shedding (section 3) |
 | Holds left by earlier runs expired during later runs | The sweeper competed with the test and results got worse run after run | Fixed: every run cleans up after itself |
+| Kafka's disk on AKS was hidden behind the image's own volume for the data folder | A killed Kafka pod came back empty; 39 paid orders never got a ticket (section 6) | Fixed: the disk is mounted on the data folder itself (`02298e9`), verified with the same test |
+| The auditor judged orders after 60 s, but the payment reconciler needs up to 3 minutes | False "sold without payment" reports after a lost webhook | Fixed: 4-minute grace period, and the tests wait until nothing is pending |
+| The fake payment provider kept payments in one pod's memory | With several order pods, the reconciler on another pod could never finish an order | Fixed: the fake provider stores its payments in Postgres |
+| The autoscaler still saw the warm-up's CPU when an experiment raised the pod limit | Pods added before the sale were removed in the middle of it (section 6) | Fixed in the experiment script; the general risk is why sales pre-scale (ADR 0005) |
+| On AKS, more API pods do not serve more buyers | Same throughput with 3 pods as with 1, three times the hold latency | Open: find the shared bottleneck (Postgres CPU, its disk or PgBouncer) |
 | Checkout steps (order, pay, webhook) are slow under load: p50 about 300 ms | Not yet explained. One earlier trace showed 56 ms of a 76 ms order → inventory call spent outside inventory (the NGINX hop) | Open: to investigate |
 
 ## Reproduce
@@ -212,4 +311,9 @@ sh loadtest/clean.sh
 sh deploy/kind/up.sh
 sh deploy/kind/autoscale-test.sh 10000 30000
 sh deploy/kind/worker-backlog-test.sh 1500
+
+# Azure: create the cluster with a fixed node count (infra/README.md), deploy, then
+deploy/aks/spike-experiment.sh fixed aks2-fixed-1 400      # also: reactive, prescaled
+deploy/aks/failure-test.sh                                 # all scenarios, or name some
+python loadtest/plot_spike.py docs/images/aks-autoscaling-spike.png fixed=aks2-fixed-1 reactive=aks2-reactive-1 prescaled=aks2-prescaled-1
 ```
