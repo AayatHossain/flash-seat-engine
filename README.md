@@ -65,7 +65,8 @@ flowchart LR
 5. **Auditor.** Compares inventory, orders and tickets: every sold seat paid for, no seat paid twice, every
    paid seat ticketed. Each test ends with its verdict.
 
-Each service owns its own database and talks to the others only through HTTP and Kafka. Services keep no
+Each service owns its own database and talks to the others only through HTTP and Kafka. The full design,
+with the capacity estimate and data model, is in [docs/design.md](docs/design.md). Services keep no
 state in memory, so Kubernetes can add and remove copies freely.
 
 ## Running in the cloud
@@ -86,7 +87,7 @@ Runbook: [infra/README.md](infra/README.md).
 
 | ADR | Decision |
 |---|---|
-| [0001](docs/adr/0001-postgres-decides-seat-ownership.md) | Postgres decides who owns a seat; Redis is only a fast filter in front of it |
+| [0001](docs/adr/0001-postgres-decides-seat-ownership.md) | Postgres decides who owns a seat, with one conditional update; never application memory or Redis |
 | [0002](docs/adr/0002-orchestrated-checkout-saga.md) | Checkout is an orchestrated saga driven by the provider's webhooks |
 | [0003](docs/adr/0003-waiting-room-admits-by-clock.md) | The waiting room admits buyers by the clock, not by a background job |
 | [0004](docs/adr/0004-run-the-cloud-on-aks.md) | The cloud runs on AKS, created per test session |
