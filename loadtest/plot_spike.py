@@ -123,12 +123,14 @@ def main():
     for axis in (pods_axis, failed_axis, latency_axis):
         axis.axvline(0, color=MUTED, linewidth=1, linestyle=(0, (4, 4)))
     pods_axis.text(1, pods_axis.get_ylim()[1] * 0.92, "sale opens", color=MUTED, fontsize=9)
+    # A minute before the opening is enough to show which pods were already there.
+    pods_axis.set_xlim(left=-60)
     pods_axis.set_ylim(0, 3.5)
     pods_axis.set_yticks([0, 1, 2, 3])
     failed_axis.set_ylim(bottom=0)
     latency_axis.set_ylim(bottom=0)
     latency_axis.set_xlabel("seconds since the sale opened", color=MUTED, fontsize=9)
-    pods_axis.legend(loc="lower right", frameon=False, fontsize=9, labelcolor=TEXT)
+    pods_axis.legend(loc="center right", frameon=False, fontsize=9, labelcolor=TEXT)
     figure.tight_layout()
     out.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(out, dpi=150, facecolor="white")
