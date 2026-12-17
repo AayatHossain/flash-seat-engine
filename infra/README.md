@@ -34,14 +34,22 @@ cd infra/terraform/cluster
 cp terraform.tfvars.example terraform.tfvars        # first time only
 terraform init -backend-config=backend.hcl
 terraform apply                                     # about 10 minutes
+# For a measurement session, pin the node count so no node is removed in the middle of a test:
+# terraform apply -var min_nodes=3
 ```
 
 1. Deploy: **Actions > Deploy to AKS > Run workflow**. It builds the four images, pushes them to the
    registry, installs the operators and the chart, and runs `deploy/aks/smoke-test.sh`.
 2. Connect kubectl: run the command printed by `terraform output -raw connect_kubectl`.
-3. Pause without losing anything: `az aks stop -g flashseat -n flashseat-aks` stops the node billing;
+3. Measure (k6 runs in Azure Container Instances, outside the cluster; `AZ` names the Azure CLI if it is
+   not on the path as `az`):
+   - `deploy/aks/spike-experiment.sh <fixed|reactive|prescaled> <run name> [peak]`: one autoscaling run,
+     results in `loadtest/results/spike-<run name>-*`. Needs the node count pinned (above).
+   - `deploy/aks/failure-test.sh [scenario ...]`: kills one part of the system in the middle of a sale, then
+     audits the result.
+4. Pause without losing anything: `az aks stop -g flashseat -n flashseat-aks` stops the node billing;
    `az aks start` brings it back.
-4. Finish: `terraform destroy`, then check that only the foundation is left:
+5. Finish: `terraform destroy`, then check that only the foundation is left:
    `az resource list -g flashseat -o table` and `az group list -o table` (no `flashseat-nodes`).
 
 ## Cost estimate
@@ -56,6 +64,7 @@ Azure has not published prices for India South Central yet, so this uses the nea
 | Load balancer and two public IPs | about $0.035 |
 | Node disks (64 GiB each) | about $0.015 each |
 | Container registry, Basic | about $0.007 |
+| k6 in Container Instances (4 vCPUs, 8 GiB), only while a test runs | about $0.20 |
 
 ## Limits of the student subscription
 

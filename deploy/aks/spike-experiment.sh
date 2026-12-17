@@ -17,6 +17,14 @@ SEATS=20000
 OPENS_IN=${OPENS_IN:-300}
 GATEWAY=http://$(kubectl get gateway flash-seat -o jsonpath='{.status.addresses[0].value}')
 
+# The cluster autoscaler must not add or remove nodes during a run, or the arms are not comparable
+# (apply infra/terraform/cluster with -var min_nodes=3).
+NODES=${NODES:-3}
+if [ "$(kubectl get nodes --no-headers | wc -l | tr -d ' ')" != "$NODES" ]; then
+    echo "Expected $NODES nodes; pin the node count first (terraform apply -var min_nodes=$NODES)" >&2
+    exit 1
+fi
+
 # The release's own values (values-aks.yaml and the image tag), restored when the run ends.
 BASE=$(mktemp)
 helm get values flash-seat -o yaml > "$BASE"

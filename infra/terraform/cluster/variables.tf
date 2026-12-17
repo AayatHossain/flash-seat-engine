@@ -14,8 +14,9 @@ variable "node_vm_size" {
 }
 
 variable "min_nodes" {
-  type    = number
-  default = 2
+  description = "Set it to max_nodes for measurement sessions, so the cluster autoscaler cannot remove a node mid-test."
+  type        = number
+  default     = 2
 }
 
 variable "max_nodes" {
