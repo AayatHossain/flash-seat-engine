@@ -1,7 +1,7 @@
 #!/bin/sh
 # Records what the database tier is doing during a load test, to find which shared part limits it.
-# Every few seconds: what Postgres' active queries are waiting for (disk, locks, CPU) and the CPU used by
-# Postgres, PgBouncer, the services and each node. Stop it with Ctrl+C or kill.
+# Every few seconds: what Postgres' active queries are waiting for (disk, locks, CPU), the CPU of the
+# busiest pods and of each node. Stop it with Ctrl+C or kill.
 #
 # Usage: deploy/aks/watch-database.sh <output file> [seconds between samples]
 set -eu
@@ -19,7 +19,8 @@ WAITS="SELECT string_agg(waiting || '=' || n, ' ' ORDER BY n DESC) FROM (
 while true; do
     now=$(date +%H:%M:%S)
     waits=$(kubectl exec "$PRIMARY" -c postgres -- psql -q -t -A -U postgres -c "$WAITS" 2>/dev/null || echo "?")
-    pods=$(kubectl top pod --no-headers 2>/dev/null | awk '/^(postgres|inventory|order)/ { printf "%s=%s ", $1, $2 }')
+    # The busiest pods of the whole cluster, including the gateway and the AKS add-ons.
+    pods=$(kubectl top pod -A --no-headers --sort-by=cpu 2>/dev/null | head -12 | awk '{ printf "%s=%s ", $2, $3 }')
     nodes=$(kubectl top node --no-headers 2>/dev/null | awk '{ printf "%s=%s ", substr($1, length($1) - 1), $3 }')
     echo "$now  waits: ${waits:-idle}" >> "$OUT"
     echo "$now  cpu: $pods" >> "$OUT"
