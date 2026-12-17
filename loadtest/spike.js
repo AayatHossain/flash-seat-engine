@@ -45,7 +45,7 @@ export const options = {
         },
     },
     thresholds: {
-        ...perStepMetrics(['queue join', 'event page', 'hold', 'order', 'pay', 'webhook']),
+        ...perStepMetrics(['queue join', 'event page', 'hold', 'order', 'pay', 'provider pay', 'webhook']),
         'http_req_failed': ['rate<0.01'],
     },
 };

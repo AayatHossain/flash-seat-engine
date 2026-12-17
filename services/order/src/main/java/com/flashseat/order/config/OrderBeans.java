@@ -9,7 +9,6 @@ import com.flashseat.order.inventory.RestInventoryClient;
 import com.flashseat.order.outbox.OutboxProperties;
 import com.flashseat.order.outbox.OutboxPublisher;
 import com.flashseat.order.payment.FakePaymentGateway;
-import com.flashseat.order.payment.PaymentGateway;
 import com.flashseat.order.payment.PaymentProperties;
 import com.flashseat.order.payment.WebhookSignatureVerifier;
 import org.apache.kafka.clients.admin.NewTopic;
@@ -53,8 +52,10 @@ public class OrderBeans {
 
     @Bean
     @ConditionalOnProperty(name = "flashseat.payments.provider", havingValue = "fake", matchIfMissing = true)
-    PaymentGateway fakePaymentGateway() {
-        return new FakePaymentGateway();
+    FakePaymentGateway fakePaymentGateway(JdbcClient jdbc) {
+        FakePaymentGateway gateway = new FakePaymentGateway(jdbc);
+        gateway.createTables();
+        return gateway;
     }
 
     @Bean

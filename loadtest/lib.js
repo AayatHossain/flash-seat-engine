@@ -69,11 +69,20 @@ export function checkout(eventId, holdId, token, userId) {
     if (payment.status !== 200) {
         return false;
     }
+    const paymentIntentId = payment.json().paymentIntentId;
+
+    // The buyer pays at the provider, which then tells us through a webhook (and answers the reconciler).
+    const paid = http.post(`${BASE_URL}/payments/fake-provider/${paymentIntentId}/pay`, null, {
+        tags: { name: 'provider pay' },
+    });
+    if (paid.status !== 200) {
+        return false;
+    }
 
     const body = JSON.stringify({
         id: `evt_${userId}`,
         type: 'payment_intent.succeeded',
-        data: { object: { id: payment.json().paymentIntentId } },
+        data: { object: { id: paymentIntentId } },
     });
     const delivered = deliverWebhook(body);
     if (__ENV.DUPLICATE_WEBHOOKS === 'true') {

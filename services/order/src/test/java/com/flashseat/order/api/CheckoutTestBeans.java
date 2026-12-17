@@ -22,15 +22,19 @@ class CheckoutTestBeans {
 
     @Bean
     @Primary
-    SwitchablePaymentGateway switchablePaymentGateway() {
-        return new SwitchablePaymentGateway();
+    SwitchablePaymentGateway switchablePaymentGateway(FakePaymentGateway fake) {
+        return new SwitchablePaymentGateway(fake);
     }
 
     /** The fake gateway, plus a switch to simulate the provider being down. */
     static class SwitchablePaymentGateway implements PaymentGateway {
 
-        private final FakePaymentGateway delegate = new FakePaymentGateway();
+        private final FakePaymentGateway delegate;
         private volatile boolean down;
+
+        SwitchablePaymentGateway(FakePaymentGateway delegate) {
+            this.delegate = delegate;
+        }
 
         @Override
         public PaymentIntent createPayment(PaymentRequest request) {
